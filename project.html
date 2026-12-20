@@ -180,7 +180,7 @@ ol.alist li::before { counter-increment: n; content: counter(n) "."; }
 
   <section class="foot" aria-label="关于与导航">
     <div class="foot-in" data-reveal-children>
-      <div><h3>关于我</h3><p>[一句话介绍你自己，和你想做的事]</p><a class="foot-more" href="index.html#me">了解更多 →</a></div>
+      <div><h3>关于我</h3><p>我是肖文添。用 AI 做游戏，也研究 AI 怎么做游戏。</p><a class="foot-more" href="index.html#me">了解更多 →</a></div>
       <ul><li><a href="index.html">首页</a></li><li><a href="portfolio.html">作品集</a></li><li><a href="portfolio.html#library">项目库</a></li></ul>
       <div class="soc" data-soc></div>
     </div>
@@ -188,9 +188,9 @@ ol.alist li::before { counter-increment: n; content: counter(n) "."; }
 
   <footer class="tide" id="contact" data-component="footer-stars" aria-label="页脚与联系方式">
     <div class="stage"></div>
-    <div class="tide-name">YOUR NAME</div>
-    <button class="tide-cta" type="button" data-copy="[邮箱]">复制邮箱 →</button>
-    <div class="tide-meta"><span>© 2026 YOUR NAME</span><span>[邮箱]</span><a href="#">GitHub</a><a href="#top" data-top>回到顶部 ↑</a></div>
+    <div class="tide-name">Shall</div>
+    <button class="tide-cta" type="button" data-copy="https://github.com/ShawVentus">复制 GitHub 主页 →</button>
+    <div class="tide-meta"><span>© 2026 Shall</span><a href="https://github.com/ShawVentus">GitHub</a><a href="#top" data-top>回到顶部 ↑</a></div>
   </footer>
 </main>
 
@@ -199,10 +199,10 @@ ol.alist li::before { counter-increment: n; content: counter(n) "."; }
 <script src="components/hero-parts.js"></script>
 <script src="components/sections.js"></script>
 <script src="components/icons.js"></script>
-<script src="components/projects.js"></script>
+<script src="components/projects.js?v=shall1"></script>
 <script src="components/figures.js"></script>
-<script src="components/cases.js"></script>
-<script src="components/site.js"></script>
+<script src="components/cases.js?v=shall1"></script>
+<script src="components/site.js?v=shall1"></script>
 <script src="components/motion.js"></script>
 <script src="components/fx.js"></script>
 <script src="components/ux.js"></script>
@@ -312,7 +312,7 @@ ol.alist li::before { counter-increment: n; content: counter(n) "."; }
     document.documentElement.style.setProperty("--c-active", col);
     head.querySelectorAll(".angles button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.d === d)));
     const lede = head.querySelector(".lede");
-    lede.textContent = (d && p.in[d]) || "[一句话：这个项目是什么，最值得看的是哪一点。]";
+    lede.textContent = (d && p.in[d]) || Object.values(p.in)[0] || p.role;
     if (animate) { lede.classList.remove("swap"); void lede.offsetWidth; lede.classList.add("swap"); }
   }
 

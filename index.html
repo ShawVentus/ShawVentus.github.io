@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>个人主页</title>
+<title>Shall · 肖文添 | 游戏设计与 AI 评测</title>
 <meta name="claude:search" content="一个研究 AI 原生游戏的人的个人主页视觉稿。深色字符星空，顶部按空格能开一艘字符飞船躲小行星；往下是左对齐的自我介绍和四个数字、展开一张、其余折叠成竖条的经历卡、熟练和有经验两种标记的技能标签、一个能输入命令提问的终端，以及通往作品集四个方向的入口。每次打开配色随机，每个区块一种颜色。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -69,7 +69,7 @@
     <div class="stage"></div>
     <div class="open-in">
       <div class="game-ui">
-        <p class="game-msg">你好，这里是 [你的名字]。<br>这里有一个只用左右键的无尽射击游戏。</p>
+        <p class="game-msg">你好，这里是 Shall。<br>这里有一个只用左右键的无尽射击游戏。</p>
         <button class="game-start" type="button"><kbd>空格</kbd><span>起飞<small>← → / 鼠标移动 · 自动开火 · 穿过闸门选择强化</small></span></button>
       </div>
     </div>
@@ -77,7 +77,7 @@
   </section>
 
   <style>
-  .me { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 56px; align-items: end; }
+  .me { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 56px; align-items: center; }
   @media (max-width: 880px) { .me { grid-template-columns: minmax(0, 1fr); gap: 40px; } }
   .me-name { margin: 0; font: 800 clamp(42px, 6.4vw, 84px)/.98 var(--wide); letter-spacing: -.01em; }
   .me-tag { margin: 22px 0 0; font-size: clamp(24px, 2.8vw, 36px); font-weight: 700; line-height: 1.3; }
@@ -89,12 +89,26 @@
   .log li { display: grid; grid-template-columns: 22px minmax(0, 1fr); transition: color .2s, translate .3s var(--ease); }
   .log li:hover { color: var(--ink); translate: 6px 0; }
   .log li::before { content: ">"; font: 700 15px/1.75 var(--mono); color: var(--c); }
+  .log a, .xp a { color:var(--c); font-weight:600; text-underline-offset:4px; text-decoration-color:color-mix(in srgb,var(--c) 45%,transparent) }
+  .log a:hover, .xp a:hover { text-decoration-color:currentColor }
+  .log li.intro { display:block; color:var(--ink); font-weight:500 }
+  .log .intro::before { content:none }
   .log b { color: var(--ink); font-weight: 600; }
   .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 64px; border: 1px solid var(--line); border-radius: 12px; }
   @media (max-width: 760px) { .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   .stat { display: grid; gap: 6px; padding: 22px 24px; border-left: 1px dashed var(--line); }
   .stat:first-child { border-left: 0; }
   @media (max-width: 760px) { .stat:nth-child(3) { border-left: 0; } .stat:nth-child(n+3) { border-top: 1px dashed var(--line); } }
+  #awards-open { font:inherit; color:inherit; background:none; text-align:left; cursor:pointer; border-block:0; border-right:0; }
+  #awards-open:hover, #awards-open:focus-visible { background:color-mix(in srgb,var(--c) 8%,transparent) }
+  @media (max-width:760px) { #awards-open { border-top:1px dashed var(--line); } .stat { padding:18px 14px; } }
+  #awards { color:var(--ink); background:var(--bg); border:1px solid var(--c); border-radius:12px; width:min(90vw,640px); padding:24px }
+  #awards::backdrop { background:#060910c9 }
+  #awards button { float:right; background:none; color:var(--c); font:inherit; cursor:pointer; border:0 }
+  #awards h2 { font-size:22px; margin:0 0 16px }
+  #awards ol { margin:0; padding:0; list-style:none }
+  #awards li { padding:10px 0; border-top:1px dashed var(--line); color:var(--body); font-size:15px; line-height:1.65 }
+  #awards b { color:var(--c); margin-right:.6em }
   .stat i { font: 700 13px var(--mono); font-style: normal; color: var(--c); }
   .stat .num-v { justify-content: flex-start; font-size: clamp(30px, 3.4vw, 42px); line-height: 1.15; }
   .stat .odo { color: var(--ink); }
@@ -105,24 +119,40 @@
     <div class="wrap">
       <div class="me">
         <div data-reveal-children>
-          <h1 class="me-name" id="me-name">YOUR NAME</h1>
+          <h1 class="me-name" id="me-name">Shall</h1>
           <p class="me-tag">用 AI 做游戏，<br>也研究 <span>AI 怎么做游戏</span>。</p>
-          <div class="tags-a"><span>游戏原型</span><span>评测设计</span><span>协作工具</span></div>
+          <div class="tags-a"><span>游戏设计</span><span>AI 评测</span><span>智能体开发</span></div>
         </div>
         <ul class="log" data-reveal-children="left">
-          <li><span>[第一段：你从什么时候、为什么开始做游戏]</span></li>
-          <li><span><b>[最有分量的一件事]</b>：[一句话，带一个可验证的结果]</span></li>
-          <li><span>[实习经历一句话：公司、做了什么]</span></li>
-          <li><span>[项目经历一句话：做过什么、结果如何]</span></li>
-          <li><span>[教育背景一句话]</span></li>
+          <li class="intro">我是肖文添，喜欢《十字军之王》和《骑马与砍杀》。我好奇的是，同一套规则，为什么每个人都能玩出不同的故事？</li>
+          <li><span>在 <a href="project.html#benchmark@2">AI4Games</a> 研究 AI 怎么做游戏。我把 AI 自己发现的问题、收到提示后修好的问题，以及换个场景还能解决的问题分开评测。</span></li>
+          <li><span>用 Claude Code 和 Codex 做了三款游戏原型。<a href="project.html#fetch-duel@1">《汪汪冰壶》</a>约一小时做出可玩版本，团队在 10 支参赛队伍中拿到周赛黑客松第一名。</span></li>
+          <li><span>曾在<b>上海联和金融</b>做 AI 应用开发实习，参与金融咨询智能体的工具调用和多轮交互设计。</span></li>
+          <li><span>为黑客松项目 <a href="project.html#vvewell@4">Vvewell（参赛名 Knowell）</a> 做全栈开发，团队获 WAIC OPC 香港赛区第一名。</span></li>
+          <li><span>独立开发 <a href="project.html#easystat@4">EasySTAT</a> 和 <a href="project.html#arxivscout@4">ArxivScout</a>，帮人分析数据、筛选论文。后者累计服务约 <b>2,000 人次</b>。</span></li>
+          <li><span><b>同济大学</b>硕士在读，专业排名 4/100，研究智能体的记忆一致性。</span></li>
         </ul>
       </div>
       <div class="stats" data-reveal-children>
-        <div class="stat"><i>[≡]</i><div class="num-v"><span data-odo data-value="12">12</span></div><span class="l">已完成项目</span></div>
-        <div class="stat"><i>[▶]</i><div class="num-v"><span data-odo data-value="4">4</span></div><span class="l">制作过的游戏</span></div>
-        <div class="stat"><i>[★]</i><div class="num-v"><span data-odo data-value="2">2</span></div><span class="l">荣誉与奖项</span></div>
-        <div class="stat"><i>[∆]</i><span class="txt">[学校]</span><span class="l">教育背景</span></div>
+        <div class="stat"><i>[≡]</i><div class="num-v"><span data-odo data-value="18" data-project-total>18</span></div><span class="l">收录项目</span></div>
+        <div class="stat"><i>[▶]</i><div class="num-v"><span data-odo data-value="3">3</span></div><span class="l">可玩游戏原型</span></div>
+        <button id="awards-open" class="stat" type="button" aria-haspopup="dialog" aria-controls="awards"><i>[★]</i><div class="num-v"><span data-odo data-value="7">7</span></div><span class="l">精选竞赛奖项 ↗</span></button>
+        <div class="stat"><i>[∆]</i><span class="txt">同济大学</span><span class="l">硕士在读</span></div>
       </div>
+      <dialog id="awards" aria-labelledby="awards-title">
+        <form method="dialog"><button type="submit" autofocus>关闭 ×</button></form>
+        <h2 id="awards-title">精选竞赛奖项</h2>
+        <ol>
+          <li><b>2026.12</b>汪汪冰壶 · 周赛黑客松团队第一名（10 支队伍）</li>
+          <li><b>2026.06</b>Knowell · WAIC OPC 独立先锋挑战赛全国优秀奖</li>
+          <li><b>2026.06</b>Knowell · WAIC OPC 独立先锋挑战赛香港赛区第一名</li>
+          <li><b>2026.03</b>Knowell · 环球黑客松高校联赛全国总决赛最具极客精神奖</li>
+          <li><b>2026.02–03</b>Knowell · 环球黑客松高校联赛清华深圳国际研究生院站第一名</li>
+          <li><b>2026.01</b>EasySTAT · 玻尔 + SciMaster 科研智能体开发大赛优秀奖</li>
+          <li><b>2025.11</b>华为杯中国研究生数学建模竞赛国家级三等奖（队长）</li>
+        </ol>
+        <p>含团队奖项，分站和总决赛分别计奖。Knowell 是 Vvewell 的参赛名。</p>
+      </dialog>
     </div>
   </section>
 
@@ -181,34 +211,30 @@
       <div class="head" data-reveal="fade"><code>~/experience</code><h2 id="exp-t">经历</h2></div>
       <div class="xacc" data-reveal-children data-reveal-step="90">
         <div class="xa" data-open>
-          <button class="xa-tab" type="button" aria-expanded="true"><span class="logo-slot">LOGO</span><span class="xa-v">[公司名]</span><span class="xa-k">实习</span></button>
+          <button class="xa-tab" type="button" aria-expanded="true"><span class="logo-slot" aria-hidden="true">AI</span><span class="xa-v">AI4Games</span><span class="xa-k">研究</span></button>
+          <fieldset class="xp">
+            <legend>研究</legend>
+            <div class="xp-top has-logo"><span class="logo-slot" aria-hidden="true">AI</span><h3>游戏开发评测与智能体工具</h3><p class="xp-org">AI4Games · 志愿者社区</p><time>2026</time></div>
+            <ul><li><span>在 Operation Kestrel 的 15 轮开发实验中，我试玩了四个版本，把 12 张截图打乱后盲评，再与 AI 评审的判断对照。</span></li><li><span>发起 <a href="project.html#rubric-mining@2">game-rubric-mining</a>，从 15 个版本的 300 轮对话中整理出 270 条反馈，提炼 52 条候选检查项，再用改动前后的版本验证。</span></li><li><span>为约 30 人的社区搭建<a href="project.html#hub@3">协作中台</a>，提交并合入 10 个共享技能。为 Slack 智能体设计审批和中断补发机制。</span></li></ul>
+            <div class="xp-tags"><span>游戏评测</span><span>Agent</span><span>Claude Code</span><span>Codex</span></div>
+          </fieldset>
+        </div>
+        <div class="xa">
+          <button class="xa-tab" type="button" aria-expanded="false"><span class="logo-slot" aria-hidden="true">Fin</span><span class="xa-v">上海联和金融</span><span class="xa-k">实习</span></button>
           <fieldset class="xp">
             <legend>实习</legend>
-            <div class="xp-top has-logo"><span class="logo-slot">LOGO</span><h3>[岗位名称]</h3><p class="xp-org">[公司全称] · [部门]</p><time>[2026.06] — [2026.08]</time></div>
-            <ul>
-              <li>[做了什么：一句话，最好带结果]</li>
-              <li>[做了什么：一句话]</li>
-              <li>[做了什么：一句话]</li>
-            </ul>
-            <div class="xp-tags"><span>[技能]</span><span>[技能]</span><span>[技能]</span></div>
+            <div class="xp-top has-logo"><span class="logo-slot" aria-hidden="true">Fin</span><h3>AI 应用开发实习生</h3><p class="xp-org">上海联和金融信息服务有限公司</p><time>2025.09 — 2026.01</time></div>
+            <ul><li><span>把重复的 Excel 文件处理操作封装成函数，供内部人员和外部用户调用。</span></li><li><span>参与金融咨询智能体研发，编写递归调用逻辑，限制多轮交互次数，对照不同系统提示词下的智能体行为。</span></li><li><span>使用 FastAPI 和 PostgreSQL 开发内部管理系统后端，参与数据建模、查询优化和接口联调。</span></li></ul>
+            <div class="xp-tags"><span>Python</span><span>工具调用</span><span>FastAPI</span><span>PostgreSQL</span></div>
           </fieldset>
         </div>
         <div class="xa">
-          <button class="xa-tab" type="button" aria-expanded="false"><span class="logo-slot">LOGO</span><span class="xa-v">[项目名称]</span><span class="xa-k">项目</span></button>
+          <button class="xa-tab" type="button" aria-expanded="false"><span class="logo-slot" aria-hidden="true">Vv</span><span class="xa-v">Vvewell</span><span class="xa-k">黑客松</span></button>
           <fieldset class="xp">
-            <legend>项目</legend>
-            <div class="xp-top has-logo"><span class="logo-slot">LOGO</span><h3>[项目名称]</h3><p class="xp-org">[你的角色] · [团队规模]</p><time>[时间]</time></div>
-            <ul><li>[做了什么、结果如何]</li><li>[做了什么]</li></ul>
-            <div class="xp-tags"><span>[技能]</span><span>[技能]</span></div>
-          </fieldset>
-        </div>
-        <div class="xa">
-          <button class="xa-tab" type="button" aria-expanded="false"><span class="logo-slot">LOGO</span><span class="xa-v">[项目名称]</span><span class="xa-k">项目</span></button>
-          <fieldset class="xp">
-            <legend>项目</legend>
-            <div class="xp-top has-logo"><span class="logo-slot">LOGO</span><h3>[项目名称]</h3><p class="xp-org">[你的角色] · [团队规模]</p><time>[时间]</time></div>
-            <ul><li>[做了什么、结果如何]</li><li>[做了什么]</li></ul>
-            <div class="xp-tags"><span>[技能]</span><span>[技能]</span></div>
+            <legend>黑客松</legend>
+            <div class="xp-top has-logo"><span class="logo-slot" aria-hidden="true">Vv</span><h3>Vvewell · 医疗 AI 全栈开发</h3><p class="xp-org">黑客松团队项目 · 参赛名 Knowell</p><time>2026</time></div>
+            <ul><li><span>作为参赛版 AI 算法负责人之一，开发摄像头 rPPG 信号估计原型，整理多国医院和医生资料，搭建数据库与匹配推荐功能。</span></li><li><span>围绕跨境送诊梳理患者端、官网与管理后台的接口和状态变化，将医生推荐后端接入移动应用，构建 Android 演示包。</span></li><li><span>团队获 WAIC OPC 香港赛区第一名、全国优秀奖，以及环球黑客松高校联赛清华深圳站第一名、全国最具极客精神奖。<a href="project.html#vvewell@4">看项目详情 →</a></span></li></ul>
+            <div class="xp-tags"><span>全栈开发</span><span>医疗 AI</span><span>推荐系统</span></div>
           </fieldset>
         </div>
       </div>
@@ -277,16 +303,16 @@
           <!-- one <span class="s"> per skill; add class "pro" for the ones you are fluent in. An icon is optional: <span class="s pro"><img src="icons/unity.svg" alt="">Unity</span> -->
           <fieldset class="skp" data-reveal><legend>开发</legend>
             <dl class="skl" data-reveal-children="left" data-reveal-step="70">
-              <div class="skr"><dt>游戏引擎</dt><dd><span class="s pro">[引擎]</span><span class="s pro">[引擎]</span><span class="s">[引擎]</span></dd></div>
-              <div class="skr"><dt>编程语言</dt><dd><span class="s pro">[语言]</span><span class="s pro">[语言]</span><span class="s pro">[语言]</span><span class="s">[语言]</span><span class="s">[语言]</span></dd></div>
-              <div class="skr"><dt>全栈</dt><dd><span class="s pro">[框架]</span><span class="s pro">[框架]</span><span class="s">[框架]</span><span class="s">[框架]</span><span class="s">[框架]</span></dd></div>
-              <div class="skr"><dt>领域</dt><dd><span class="s pro">[领域]</span><span class="s pro">[领域]</span><span class="s">[领域]</span><span class="s">[领域]</span></dd></div>
+              <div class="skr"><dt>AI 工作流</dt><dd><span class="s pro">Claude Code</span><span class="s pro">Codex</span><span class="s">MCP</span></dd></div>
+              <div class="skr"><dt>编程语言</dt><dd><span class="s pro">Python</span><span class="s">JavaScript</span><span class="s">SQL</span></dd></div>
+              <div class="skr"><dt>全栈开发</dt><dd><span class="s">FastAPI</span><span class="s">PostgreSQL</span><span class="s">Supabase</span><span class="s">GitHub Actions</span></dd></div>
+              <div class="skr"><dt>研究与评测</dt><dd><span class="s">PyTorch</span><span class="s">对照实验</span><span class="s">回归测试</span></dd></div>
             </dl>
           </fieldset>
           <fieldset class="skp" data-reveal><legend>设计</legend>
             <dl class="skl" data-reveal-children="left" data-reveal-step="70">
-              <div class="skr"><dt>游戏设计</dt><dd><span class="s pro">[方向]</span><span class="s pro">[方向]</span><span class="s">[方向]</span></dd></div>
-              <div class="skr"><dt>美术与工具</dt><dd><span class="s pro">[工具]</span><span class="s">[工具]</span><span class="s">[工具]</span></dd></div>
+              <div class="skr"><dt>游戏设计</dt><dd><span class="s pro">玩法原型</span><span class="s">关卡设计</span><span class="s pro">试玩验收</span></dd></div>
+              <div class="skr"><dt>游戏开发</dt><dd><span class="s">Three.js</span><span class="s">Canvas</span><span class="s">ASCII</span></dd></div>
             </dl>
           </fieldset>
           <div class="legend"><span><b>■</b> 熟练</span><span>□ 有经验</span></div>
@@ -318,19 +344,19 @@
   </style>
   <section class="block zone" id="work" data-ch="4" data-zone="04 · PORTFOLIO" aria-labelledby="work-t" style="--c: var(--ch4);">
     <div class="wrap">
-      <div class="head" data-reveal="fade"><code>~/portfolio</code><h2 id="work-t">作品集</h2><p>一条主线，四个方向。每个方向下面是具体的项目。</p></div>
+      <div class="head" data-reveal="fade"><code>~/portfolio</code><h2 id="work-t">作品集</h2><p>从游戏原型到 AI 产品，看看我做过的实验和工具。</p></div>
       <ul class="dirs" data-reveal-children="left" data-reveal-step="80">
         <li><a class="d1" href="portfolio.html#dir-1"><b>01</b><strong>游戏设计</strong><i></i><em>4 个项目</em><span>→</span></a></li>
         <li><a class="d2" href="portfolio.html#dir-2"><b>02</b><strong>让 AI 做游戏</strong><i></i><em>5 个项目</em><span>→</span></a></li>
-        <li><a class="d3" href="portfolio.html#dir-3"><b>03</b><strong>团队协作</strong><i></i><em>4 个项目</em><span>→</span></a></li>
-        <li><a class="d4" href="portfolio.html#dir-4"><b>04</b><strong>AI 原生的日常</strong><i></i><em>3 个项目</em><span>→</span></a></li>
+        <li><a class="d3" href="portfolio.html#dir-3"><b>03</b><strong>团队与智能体</strong><i></i><em>4 个项目</em><span>→</span></a></li>
+        <li><a class="d4" href="portfolio.html#dir-4"><b>04</b><strong>AI 产品与实践</strong><i></i><em>6 个项目</em><span>→</span></a></li>
       </ul>
     </div>
   </section>
 
   <section class="foot" aria-label="关于与导航">
     <div class="foot-in" data-reveal-children>
-      <div><h3>关于我</h3><p>[一句话介绍你自己，和你想做的事]</p><a class="foot-more" href="#me">了解更多 →</a></div>
+      <div><h3>关于我</h3><p>我是肖文添。用 AI 做游戏，也研究 AI 怎么做游戏。</p><a class="foot-more" href="#me">了解更多 →</a></div>
       <ul><li><a href="#me">关于</a></li><li><a href="#exp">经历</a></li><li><a href="#skills">技能</a></li><li><a href="portfolio.html">作品集</a></li></ul>
       <div class="soc" data-soc></div>
     </div>
@@ -338,9 +364,9 @@
 
   <footer class="tide" id="contact" data-component="footer-stars" aria-label="页脚与联系方式">
     <div class="stage"></div>
-    <div class="tide-name">YOUR NAME</div>
-    <button class="tide-cta" type="button" data-copy="[邮箱]">复制邮箱 →</button>
-    <div class="tide-meta"><span>© 2026 YOUR NAME</span><span>[邮箱]</span><a href="#">GitHub</a><a href="#top">回到顶部 ↑</a></div>
+    <div class="tide-name">Shall</div>
+    <button class="tide-cta" type="button" data-copy="https://github.com/ShawVentus">复制 GitHub 主页 →</button>
+    <div class="tide-meta"><span>© 2026 Shall</span><a href="https://github.com/ShawVentus">GitHub</a><a href="#top">回到顶部 ↑</a></div>
   </footer>
 </main>
 
@@ -349,10 +375,10 @@
 <script src="components/hero-parts.js"></script>
 <script src="components/sections.js"></script>
 <script src="components/icons.js"></script>
-<script src="components/site.js"></script>
+<script src="components/site.js?v=shall1"></script>
 <script src="components/motion.js"></script>
 <script src="components/fx.js"></script>
-<script src="components/projects.js"></script>
+<script src="components/projects.js?v=shall1"></script>
 <script src="components/ux.js"></script>
 <script src="components/zones.js"></script>
 <script src="components/game.js"></script>
@@ -376,20 +402,24 @@
   HC.pushText(document.querySelector("#me"), [document.querySelector(".me-name")]);
   HC.pushText(document.querySelector(".tide"), [document.querySelector(".tide-name")]);
   HC.pushHeads(".head");
+  const awards = document.querySelector("#awards");
+  document.querySelector("#awards-open").addEventListener("click", () => awards.showModal());
+  const total = document.querySelector("[data-project-total]");
+  total.textContent = total.dataset.value = String(HC.PROJECTS.length);
   document.querySelectorAll("[data-odo]").forEach(HC.odometer);
   document.querySelectorAll(".tide-cta").forEach(HC.copyButton);
   HC.chapterTint([...document.querySelectorAll("[data-ch]")]);
 
-  // the terminal's answers are placeholders too; the commands and the way it answers are the design
+  // Terminal commands
   const P = {
     help: ["能问的：", "  about     我是谁", "  exp       经历", "  skills    会什么（技能树）", "  projects  做过什么", "  contact   怎么找到我", "  play      开飞船打小行星", "  clear     清屏", "也可以直接打字提问。"],
-    about: ["[一两句自我介绍]"],
-    whoami: ["你是访客。我是 [你的名字]。输入 about 了解我。"],
-    exp: ["[实习：公司 · 岗位 · 时间]", "[项目经历一句话]"],
+    about: ["我是肖文添，英文名 Shall。同济大学硕士在读，做游戏，也研究 AI 怎么做游戏。"],
+    whoami: ["你是访客。我是 Shall。输入 about 了解我。"],
+    exp: ["AI4Games · 游戏评测与智能体工具", "上海联和金融 · AI 应用开发实习 · 2025.09–2026.01", "Vvewell（Knowell）· 黑客松项目 · 全栈开发"],
     skills: ["[最熟练的几项]", "完整的列表就在左边。"],
-    projects: ["游戏设计：汪汪冰壶、Operation Kestrel、山鬼", "让 AI 做游戏：Kestrel 15 轮自主迭代、游戏生成 benchmark", "团队协作：协作中台、AI Colleague、会议纪要", "AI 原生的日常：个人中台", "完整的在作品集页：portfolio.html"],
-    contact: ["邮箱：[邮箱]", "GitHub：[链接]"],
-    "sudo hire me": ["权限不足。不过可以先看看 projects，然后发邮件给我。"],
+    projects: ["游戏设计：汪汪冰壶、Operation Kestrel、山鬼", "让 AI 做游戏：Kestrel 15 轮迭代、游戏生成 benchmark", "团队与智能体：协作中台、AI Colleague、会议纪要", "AI 产品与实践 · Vvewell、EasySTAT、ArxivScout、个人中台", "完整的在作品集页：portfolio.html"],
+    contact: ["GitHub · https://github.com/ShawVentus"],
+    "sudo hire me": ["权限不足。不过可以先看看 projects，然后输入 contact。"],
   };
   const guess = (q) => {
     if (/实习|经历|公司/.test(q)) return P.exp;
@@ -403,7 +433,7 @@
   P.skills = P.tree = P["tree skills/"] = P["tree skills"] = P["ls skills"] = () => lab.treeLines();
   const term = HC.askTerm(document.querySelector("[data-askterm]"), {
     name: "stars", commands: P, guess, chips: ["help", "about", "exp", "skills", "projects", "contact", "play"],
-    hello: ["你好，这里是 [你的名字] 的主页。", "输入 help 看看能问什么。"],
+    hello: ["你好，这里是 Shall 的主页。", "输入 help 看看能问什么。"],
     onPlay: () => { opening.scrollIntoView({ behavior: HC.reduce ? "auto" : "smooth" }); setTimeout(game.start, 600); },
   });
   // temporary: several skills designs to compare; remove with skills-lab.js/.css once one is chosen

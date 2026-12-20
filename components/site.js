@@ -16,10 +16,10 @@
 
   /* ---------- content ---------- */
   Object.assign(HC.ME, {
-    name: "YOUR NAME",
+    name: "Shall",
     subtitle: "AI 原生游戏 · 研究与原型",
     links: [["关于", "index.html#about"], ["作品集", "portfolio.html"], ["想法", "index.html#notes"], ["联系", "#contact"]],
-    cta: ["简历 PDF", "#"],
+    cta: ["看作品", "portfolio.html#library"],
     terminal: [
       "$ npx hello-ai4games",
       "/**",
@@ -31,7 +31,7 @@
       "const me = {",
       '  focus:  "AI 原生游戏",',
       '  layers: ["原型", "评测", "协作"],',
-      "  games:  4,",
+      "  games:  3,",
       '  status: "open_to_intern"',
       "};",
       "",
@@ -136,7 +136,7 @@
   addEventListener("load", solid);
 
   /* ---------- social links: GitHub / Bilibili / Xiaohongshu marks from Simple Icons, plus a mail glyph ---------- */
-  HC.SOCIAL = [["GitHub", "#", "github"], ["哔哩哔哩", "#", "bilibili"], ["小红书", "#", "xiaohongshu"], ["邮箱", "#contact", "mail"]];
+  HC.SOCIAL = [["GitHub", "https://github.com/ShawVentus", "github"]];
   const MAIL = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="m3.5 7 8.5 6.5L20.5 7"/></svg>';
   HC.socialLinks = () => HC.SOCIAL.map(([label, href, k]) => `<a class="soc-a" href="${href}" aria-label="${label}" title="${label}">${k === "mail" ? MAIL : `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${HC.ICONS[k]}"/></svg>`}</a>`).join("");
   HC.fillSocials = () => document.querySelectorAll("[data-soc]").forEach((el) => { el.innerHTML = HC.socialLinks(); });

@@ -9,7 +9,7 @@
    A project with a written article in components/cases.js shows that article instead. */
 (function () {
   "use strict";
-  HC.DIRS = ["游戏设计", "让 AI 做游戏", "团队协作", "AI 原生的日常"];
+  HC.DIRS = ["游戏设计", "让 AI 做游戏", "团队与智能体", "AI 产品与实践"];
   HC.PROJECTS = [
     { id: "fetch-duel", name: "汪汪冰壶", in: { 1: "黑客松上做的同屏物理投球游戏：裁判是一只能被玩家引走的狗，全场 10 支队伍第一。" }, role: "玩法设计 · 全栈", tags: ["黑客松", "本地多人"], cover: "images/fetch-duel.jpg" },
     { id: "kestrel", name: "Operation Kestrel", in: { 1: "我设计的浏览器写实 FPS：试玩 10 分钟列出 13 个问题，之后以人的试玩为准，再换上资产工厂的建模道具迭代到 v17。", 2: "交给 AI 自主迭代 15 轮：出题的 AI 和做题的 AI 分开，我的试玩当标准答案；全过程整理成了题库案例。" }, role: "设计 · 评测", tags: ["FPS", "three.js"], cover: "images/kestrel-v16.jpg" },
@@ -21,9 +21,12 @@
     { id: "hub", name: "AI4Games 协作中台", in: { 3: "为约 30 人的志愿者社区独立搭的中台：每个人都能通过 MCP 接进自己的 AI；线上事故写成考题，部署前自动把关。" }, role: "独立负责", tags: ["MCP", "社区"], cover: "images/hub-home.jpg" },
     { id: "colleague", name: "AI Colleague", in: { 3: "住在 Slack 里的 AI 同事：回答问题、跟进每个人的任务，只在改内容、改收件人、花钱、登录授权时找人。" }, role: "独立负责", tags: ["Agent", "Slack"], cover: "images/cover-colleague.jpg" },
     { id: "minutes", name: "会议纪要流水线", in: { 3: "类似飞书的会议纪要，打通 Drive、Slack 和工单：从转录到逐人分发，发到一半出错能核对后续发。" }, role: "独立负责", tags: ["工作流", "Multica"], cover: "images/cover-minutes.jpg" },
-    { id: "gpu", name: "GPU 统一管理", in: { 3: "[待补]" }, role: "独立负责", tags: ["GPU", "基础设施"] },
-    { id: "personal-hub", name: "个人中台", in: { 4: "[待补：管日常，也管我所有的 context；数据在 Google Drive，个人 Agent 能读能写]" }, role: "个人项目", tags: ["Personal Agent", "Google Drive"] },
-    { id: "daily-tools", name: "日常小工具", in: { 4: "[待补：空间清理、日程管理、电视主页等，都接在个人中台上]" }, role: "个人项目", tags: ["小组件", "自动化"] },
+    { id: "gpu", name: "GPU 统一管理", in: { 3: "集中管理社区的 GPU 资源，方便成员协调实验安排。" }, role: "独立负责", tags: ["GPU", "基础设施"] },
+    {"id": "vvewell", "name": "Vvewell（Knowell）", "role": "算法 · 全栈开发", "tags": ["黑客松", "医疗 AI"], "in": {"4": "黑客松团队项目。从摄像头信号估计到跨境送诊，我把医院和医生资料整理成可查询、能匹配的资源库。"}},
+    {"id": "easystat", "name": "EasySTAT", "role": "独立设计与开发", "tags": ["Agent", "数据分析"], "in": {"4": "给金融专业学生的数据分析智能体。用自然语言描述研究问题，让工具选择分析方法、调用函数并生成报告。"}},
+    {"id": "arxivscout", "name": "ArxivScout", "role": "独立设计与开发", "tags": ["自动化", "论文推荐"], "in": {"4": "根据研究方向、手头的工作和兴趣标签筛选新论文，去重、排序，每天将论文日报发到邮箱。"}},
+    { id: "personal-hub", name: "个人中台", in: { 4: "用 Google Drive 存放工作资料和日常记录，让个人智能体按需读写。" }, role: "个人项目", tags: ["Personal Agent", "Google Drive"] },
+    { id: "daily-tools", name: "日常小工具", in: { 4: "把空间清理、日程管理和电视主页等工具接入个人中台。" }, role: "个人项目", tags: ["小组件", "自动化"] },
     { id: "homepage", name: "这个主页", in: { 4: "用 AI 搭的个人主页：开屏能开飞船躲小行星，终端能回答问题。" }, role: "设计 · 开发", tags: ["网页", "交互"], cover: "images/cover-homepage.jpg" },
     { id: "vi", name: "AI4Games 视觉识别", in: {}, role: "视觉设计", tags: ["Logo", "像素图标"], cover: "images/cover-vi.jpg" },
   ];
