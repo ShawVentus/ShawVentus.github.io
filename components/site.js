@@ -16,7 +16,7 @@
 
   /* ---------- content ---------- */
   Object.assign(HC.ME, {
-    name: "Shall",
+    name: "Shaw",
     subtitle: "AI 原生游戏 · 研究与原型",
     links: [["关于", "index.html#about"], ["作品集", "portfolio.html"], ["想法", "index.html#notes"], ["联系", "#contact"]],
     cta: ["看作品", "portfolio.html#library"],

@@ -156,7 +156,7 @@
 .kr-name.hot { color: var(--ink); }
 .kr-mid { position: absolute; left: 50%; top: 50%; translate: -50% -50%; display: grid; justify-items: center; margin: 0; text-align: center; pointer-events: none; }
 .kr-mid b { font: 800 30px/1 var(--wide); color: var(--ink); }
-.kr-mid span { font: 500 12px var(--mono); color: var(--faint); }
+.kr-mid > span { font: 500 12px var(--mono); color: var(--faint); }
 .kr-mid small { margin-top: 6px; max-width: 8em; font: 500 10.5px/1.5 var(--sans); color: var(--faint); }
 @media (prefers-reduced-motion: reduce) { .kr .ticks { animation: none; } }
 
@@ -214,3 +214,32 @@ html.motion-ready .ktr.is-in .ktr-n { animation: ktr-on .5s cubic-bezier(.2, .9,
 .ktr-key .s { font-size: 12.5px; }
 @media (max-width: 560px) { .ktr { padding: 14px 12px 12px; } .ktr-row { grid-template-columns: minmax(0, 1fr); padding-left: 22px; } .ktr-link { width: 12px; } }
 @media (prefers-reduced-motion: reduce) { .ktr-link.on { animation: none; } }
+
+/* Show the same skills in a key below the chart when labels would collide. */
+.sk-view.vA { container-type:inline-size }
+.kr-mid small { max-width:none; white-space:nowrap }
+.kr-list { display:none }
+.kr .kn.pair b { translate:-12px 0 }
+.kr-mid small i { font-style:normal }
+@container (max-width: 535px) {
+  .kr-name { font-size:11px; gap:3px }
+  .kr-name b { display:none }
+  .kr .kn b { font-size:11px; padding:0 2px }
+  .kr .kn { gap:0; translate:-50% -9px }
+  .kr .kn svg { width:18px; height:18px }
+  .kr-mid b { font-size:22px }
+  .kr-mid small { font-size:10px; margin-top:2px }
+}
+@container (max-width: 460px) {
+  .kcs.ringc { padding:5px }
+  .kr .kn b { display:none }
+  .kr-mid small span { display:block; line-height:1.3 }
+  .kr-mid small i { display:none }
+  .kr-list { display:grid; margin:12px 0 0; font-size:13px }
+  .kr-list div { display:grid; grid-template-columns:5em 1fr; border-bottom:1px dashed var(--line); padding:9px 0; gap:6px }
+  .kr-list dt { color:var(--c); font-weight:600 }
+  .kr-list dd { margin:0; display:flex; flex-wrap:wrap; gap:3px 12px; color:var(--muted) }
+  .kr-list .primary { color:var(--ink); font-weight:700 }
+  .kr-list .hot { background:color-mix(in srgb,var(--c) 8%,transparent) }
+}
+@media(prefers-reduced-motion: reduce){.kr line.l{stroke-dashoffset:0}}

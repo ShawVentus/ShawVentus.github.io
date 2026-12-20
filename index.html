@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Shall · 肖文添 | 游戏设计与 AI 评测</title>
+<title>Shaw · 肖文添 | 游戏设计与 AI 评测</title>
 <meta name="claude:search" content="一个研究 AI 原生游戏的人的个人主页视觉稿。深色字符星空，顶部按空格能开一艘字符飞船躲小行星；往下是左对齐的自我介绍和四个数字、展开一张、其余折叠成竖条的经历卡、熟练和有经验两种标记的技能标签、一个能输入命令提问的终端，以及通往作品集四个方向的入口。每次打开配色随机，每个区块一种颜色。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;800&family=JetBrains+Mono:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;600;700;900&display=swap">
 <link rel="stylesheet" href="components/components.css">
 <link rel="stylesheet" href="components/site.css">
-<link rel="stylesheet" href="components/skills-lab.css">
+<link rel="stylesheet" href="components/skills-lab.css?v=shaw2">
 <style>
 :root { --wrap: 1120px; }
 .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
@@ -69,7 +69,7 @@
     <div class="stage"></div>
     <div class="open-in">
       <div class="game-ui">
-        <p class="game-msg">你好，这里是 Shall。<br>这里有一个只用左右键的无尽射击游戏。</p>
+        <p class="game-msg">你好，这里是 Shaw。<br>这里有一个只用左右键的无尽射击游戏。</p>
         <button class="game-start" type="button"><kbd>空格</kbd><span>起飞<small>← → / 鼠标移动 · 自动开火 · 穿过闸门选择强化</small></span></button>
       </div>
     </div>
@@ -80,12 +80,13 @@
   .me { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 56px; align-items: center; }
   @media (max-width: 880px) { .me { grid-template-columns: minmax(0, 1fr); gap: 40px; } }
   .me-name { margin: 0; font: 800 clamp(42px, 6.4vw, 84px)/.98 var(--wide); letter-spacing: -.01em; }
+  .me-alias { margin: 12px 0 0; color: var(--c); font: 700 clamp(21px,2.3vw,30px)/1.2 var(--wide); }
   .me-tag { margin: 22px 0 0; font-size: clamp(24px, 2.8vw, 36px); font-weight: 700; line-height: 1.3; }
   .me-tag span { color: var(--c); }
   .tags-a { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; font: 600 14px var(--mono); }
   .tags-a span { color: var(--c); }
   .tags-a span::before { content: "["; color: var(--faint); margin-right: 4px; } .tags-a span::after { content: "]"; color: var(--faint); margin-left: 4px; }
-  .log { list-style: none; margin: 0; padding: 0; display: grid; gap: 18px; font-size: 16px; line-height: 1.75; color: var(--body); }
+  .log { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; font-size: 16px; line-height: 1.75; color: var(--body); }
   .log li { display: grid; grid-template-columns: 22px minmax(0, 1fr); transition: color .2s, translate .3s var(--ease); }
   .log li:hover { color: var(--ink); translate: 6px 0; }
   .log li::before { content: ">"; font: 700 15px/1.75 var(--mono); color: var(--c); }
@@ -119,13 +120,14 @@
     <div class="wrap">
       <div class="me">
         <div data-reveal-children>
-          <h1 class="me-name" id="me-name">Shall</h1>
+          <h1 class="me-name" id="me-name">肖文添</h1>
+          <p class="me-alias" lang="en">Shaw</p>
           <p class="me-tag">用 AI 做游戏，<br>也研究 <span>AI 怎么做游戏</span>。</p>
           <div class="tags-a"><span>游戏设计</span><span>AI 评测</span><span>智能体开发</span></div>
         </div>
         <ul class="log" data-reveal-children="left">
-          <li class="intro">我是肖文添，喜欢《十字军之王》和《骑马与砍杀》。我好奇的是，同一套规则，为什么每个人都能玩出不同的故事？</li>
-          <li><span>在 <a href="project.html#benchmark@2">AI4Games</a> 研究 AI 怎么做游戏。我把 AI 自己发现的问题、收到提示后修好的问题，以及换个场景还能解决的问题分开评测。</span></li>
+          <li class="intro">我喜欢《十字军之王》和《骑马与砍杀》。同一套规则，为什么每个人都能玩出不同的故事？</li>
+          <li><span>在 <a href="project.html#benchmark@2">AI4Games</a> 研究 AI 怎么做游戏。我分别记录首版表现、AI 自己发现的问题、提示后修复的结果，以及换个场景能否复用。</span></li>
           <li><span>用 Claude Code 和 Codex 做了三款游戏原型。<a href="project.html#fetch-duel@1">《汪汪冰壶》</a>约一小时做出可玩版本，团队在 10 支参赛队伍中拿到周赛黑客松第一名。</span></li>
           <li><span>曾在<b>上海联和金融</b>做 AI 应用开发实习，参与金融咨询智能体的工具调用和多轮交互设计。</span></li>
           <li><span>为黑客松项目 <a href="project.html#vvewell@4">Vvewell（参赛名 Knowell）</a> 做全栈开发，团队获 WAIC OPC 香港赛区第一名。</span></li>
@@ -300,26 +302,24 @@
       <div class="head" data-reveal="fade"><code>~/skills</code><h2 id="sk-t">技能</h2></div>
       <div class="sk">
         <div>
-          <!-- one <span class="s"> per skill; add class "pro" for the ones you are fluent in. An icon is optional: <span class="s pro"><img src="icons/unity.svg" alt="">Unity</span> -->
-          <fieldset class="skp" data-reveal><legend>开发</legend>
-            <dl class="skl" data-reveal-children="left" data-reveal-step="70">
-              <div class="skr"><dt>AI 工作流</dt><dd><span class="s pro">Claude Code</span><span class="s pro">Codex</span><span class="s">MCP</span></dd></div>
-              <div class="skr"><dt>编程语言</dt><dd><span class="s pro">Python</span><span class="s">JavaScript</span><span class="s">SQL</span></dd></div>
-              <div class="skr"><dt>全栈开发</dt><dd><span class="s">FastAPI</span><span class="s">PostgreSQL</span><span class="s">Supabase</span><span class="s">GitHub Actions</span></dd></div>
-              <div class="skr"><dt>研究与评测</dt><dd><span class="s">PyTorch</span><span class="s">对照实验</span><span class="s">回归测试</span></dd></div>
+          <fieldset class="skp"><legend>游戏与评测</legend>
+            <dl class="skl">
+              <div class="skr"><dt>玩法设计</dt><dd><span class="s pro">规则设计</span><span class="s">关卡设计</span><span class="s">难度调整</span></dd></div>
+              <div class="skr"><dt>游戏开发</dt><dd><span class="s pro">原型制作</span><span class="s">Three.js</span><span class="s">Canvas</span></dd></div>
+              <div class="skr"><dt>AI 评测</dt><dd><span class="s pro">试玩验收</span><span class="s">盲评</span><span class="s">回归测试</span></dd></div>
             </dl>
           </fieldset>
-          <fieldset class="skp" data-reveal><legend>设计</legend>
-            <dl class="skl" data-reveal-children="left" data-reveal-step="70">
-              <div class="skr"><dt>游戏设计</dt><dd><span class="s pro">玩法原型</span><span class="s">关卡设计</span><span class="s pro">试玩验收</span></dd></div>
-              <div class="skr"><dt>游戏开发</dt><dd><span class="s">Three.js</span><span class="s">Canvas</span><span class="s">ASCII</span></dd></div>
+          <fieldset class="skp"><legend>智能体与工程</legend>
+            <dl class="skl">
+              <div class="skr"><dt>AI 编程</dt><dd><span class="s pro">Codex</span><span class="s pro">Claude Code</span><span class="s">Git</span></dd></div>
+              <div class="skr"><dt>智能体</dt><dd><span class="s pro">工具调用</span><span class="s">MCP</span><span class="s">多轮交互</span></dd></div>
+              <div class="skr"><dt>全栈开发</dt><dd><span class="s pro">Python</span><span class="s">FastAPI</span><span class="s">PostgreSQL</span></dd></div>
             </dl>
           </fieldset>
-          <div class="legend"><span><b>■</b> 熟练</span><span>□ 有经验</span></div>
         </div>
         <div class="ask-col" data-reveal="right">
           <h3>问我</h3>
-          <p>直接在下面的终端里打字：输入命令，或者用中文提问。</p>
+          <p>输入 skills 查看完整技能清单，或用中文问我做过哪些项目。</p>
           <div class="aterm" data-askterm></div>
         </div>
       </div>
@@ -364,9 +364,9 @@
 
   <footer class="tide" id="contact" data-component="footer-stars" aria-label="页脚与联系方式">
     <div class="stage"></div>
-    <div class="tide-name">Shall</div>
+    <div class="tide-name">Shaw</div>
     <button class="tide-cta" type="button" data-copy="https://github.com/ShawVentus">复制 GitHub 主页 →</button>
-    <div class="tide-meta"><span>© 2026 Shall</span><a href="https://github.com/ShawVentus">GitHub</a><a href="#top">回到顶部 ↑</a></div>
+    <div class="tide-meta"><span>© 2026 Shaw</span><a href="https://github.com/ShawVentus">GitHub</a><a href="#top">回到顶部 ↑</a></div>
   </footer>
 </main>
 
@@ -375,7 +375,7 @@
 <script src="components/hero-parts.js"></script>
 <script src="components/sections.js"></script>
 <script src="components/icons.js"></script>
-<script src="components/site.js?v=shall1"></script>
+<script src="components/site.js?v=shaw2"></script>
 <script src="components/motion.js"></script>
 <script src="components/fx.js"></script>
 <script src="components/projects.js?v=shall1"></script>
@@ -383,7 +383,7 @@
 <script src="components/zones.js"></script>
 <script src="components/game.js"></script>
 <script src="components/askterm.js"></script>
-<script src="components/skills-lab.js"></script>
+<script src="components/skills-lab.js?v=shaw2"></script>
 <script>
 {
   HC.ME.links = [["关于", "#me"], ["经历", "#exp"], ["技能", "#skills"], ["作品集", "portfolio.html"]];
@@ -413,8 +413,8 @@
   // Terminal commands
   const P = {
     help: ["能问的：", "  about     我是谁", "  exp       经历", "  skills    会什么（技能树）", "  projects  做过什么", "  contact   怎么找到我", "  play      开飞船打小行星", "  clear     清屏", "也可以直接打字提问。"],
-    about: ["我是肖文添，英文名 Shall。同济大学硕士在读，做游戏，也研究 AI 怎么做游戏。"],
-    whoami: ["你是访客。我是 Shall。输入 about 了解我。"],
+    about: ["我是肖文添，英文名 Shaw。同济大学硕士在读，做游戏，也研究 AI 怎么做游戏。"],
+    whoami: ["你是访客。我是 Shaw。输入 about 了解我。"],
     exp: ["AI4Games · 游戏评测与智能体工具", "上海联和金融 · AI 应用开发实习 · 2025.09–2026.01", "Vvewell（Knowell）· 黑客松项目 · 全栈开发"],
     skills: ["[最熟练的几项]", "完整的列表就在左边。"],
     projects: ["游戏设计：汪汪冰壶、Operation Kestrel、山鬼", "让 AI 做游戏：Kestrel 15 轮迭代、游戏生成 benchmark", "团队与智能体：协作中台、AI Colleague、会议纪要", "AI 产品与实践 · Vvewell、EasySTAT、ArxivScout、个人中台", "完整的在作品集页：portfolio.html"],
@@ -433,11 +433,10 @@
   P.skills = P.tree = P["tree skills/"] = P["tree skills"] = P["ls skills"] = () => lab.treeLines();
   const term = HC.askTerm(document.querySelector("[data-askterm]"), {
     name: "stars", commands: P, guess, chips: ["help", "about", "exp", "skills", "projects", "contact", "play"],
-    hello: ["你好，这里是 Shall 的主页。", "输入 help 看看能问什么。"],
+    hello: ["你好，这里是 Shaw 的主页。", "输入 help 看看能问什么。"],
     onPlay: () => { opening.scrollIntoView({ behavior: HC.reduce ? "auto" : "smooth" }); setTimeout(game.start, 600); },
   });
-  // temporary: several skills designs to compare; remove with skills-lab.js/.css once one is chosen
-  lab = HC.skillsLab(document.querySelector(".sk > div"), { term });
+  lab = HC.skillsLab(document.querySelector(".sk > div"));
   HC.typeOnce(document.querySelector(".game-msg"));
   HC.navSpy([["#me", "#me"], ["#exp", "#exp"], ["#skills", "#skills"], ["#work", "portfolio.html"]]);
   HC.motion.start();
