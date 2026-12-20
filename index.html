@@ -94,6 +94,7 @@
   .log a:hover, .xp a:hover { text-decoration-color:currentColor }
   .log li.intro { display:block; color:var(--ink); font-weight:500 }
   .log .intro::before { content:none }
+  .log .intro b { color:var(--c); font-weight:700 }
   .log b { color: var(--ink); font-weight: 600; }
   .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 64px; border: 1px solid var(--line); border-radius: 12px; }
   @media (max-width: 760px) { .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
@@ -126,13 +127,14 @@
           <div class="tags-a"><span>游戏设计</span><span>AI 评测</span><span>智能体开发</span></div>
         </div>
         <ul class="log" data-reveal-children="left">
-          <li class="intro">我喜欢《十字军之王》和《骑马与砍杀》。同一套规则，为什么每个人都能玩出不同的故事？</li>
+          <li class="intro">我以<b>专业第一、初试第一</b>的成绩考入<b>同济大学</b>，现攻读电子信息硕士学位，方向为人工智能与自动化工程。</li>
+          <li class="intro">我长期关注 <b>Agent（智能体）</b> 的发展及其在不同领域的应用。我在研究智能体的记忆一致性。比如，会议改期后，它能否同时更新日程和相关提醒？</li>
           <li><span>在 <a href="project.html#benchmark@2">AI4Games</a> 研究 AI 怎么做游戏。我分别记录首版表现、AI 自己发现的问题、提示后修复的结果，以及换个场景能否复用。</span></li>
           <li><span>用 Claude Code 和 Codex 做了三款游戏原型。<a href="project.html#fetch-duel@1">《汪汪冰壶》</a>约一小时做出可玩版本，团队在 10 支参赛队伍中拿到周赛黑客松第一名。</span></li>
           <li><span>曾在<b>上海联和金融</b>做 AI 应用开发实习，参与金融咨询智能体的工具调用和多轮交互设计。</span></li>
           <li><span>为黑客松项目 <a href="project.html#vvewell@4">Vvewell（参赛名 Knowell）</a> 做全栈开发，团队获 WAIC OPC 香港赛区第一名。</span></li>
           <li><span>独立开发 <a href="project.html#easystat@4">EasySTAT</a> 和 <a href="project.html#arxivscout@4">ArxivScout</a>，帮人分析数据、筛选论文。后者累计服务约 <b>2,000 人次</b>。</span></li>
-          <li><span><b>同济大学</b>硕士在读，专业排名 4/100，研究智能体的记忆一致性。</span></li>
+          <li><span>我喜欢《十字军之王》和《骑马与砍杀》。同一套规则，为什么每个人都能玩出不同的故事？</span></li>
         </ul>
       </div>
       <div class="stats" data-reveal-children>
@@ -413,7 +415,7 @@
   // Terminal commands
   const P = {
     help: ["能问的：", "  about     我是谁", "  exp       经历", "  skills    会什么（技能树）", "  projects  做过什么", "  contact   怎么找到我", "  play      开飞船打小行星", "  clear     清屏", "也可以直接打字提问。"],
-    about: ["我是肖文添，英文名 Shaw。同济大学硕士在读，做游戏，也研究 AI 怎么做游戏。"],
+    about: ["我是肖文添，英文名 Shaw。我以专业第一、初试第一的成绩考入同济大学，现攻读电子信息硕士学位，方向为人工智能与自动化工程。", "我长期关注 Agent（智能体）的发展和跨领域应用，目前研究智能体的记忆一致性。"],
     whoami: ["你是访客。我是 Shaw。输入 about 了解我。"],
     exp: ["AI4Games · 游戏评测与智能体工具", "上海联和金融 · AI 应用开发实习 · 2025.09–2026.01", "Vvewell（Knowell）· 黑客松项目 · 全栈开发"],
     skills: ["[最熟练的几项]", "完整的列表就在左边。"],
