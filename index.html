@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>肖文添 · ShawVentus | 游戏设计与 AI 评测</title>
+<meta name="description" content="肖文添的游戏设计作品和 AI 开发实验。汪汪冰壶、Operation Kestrel、山鬼及 AI4Games。">
+<style>
+*{box-sizing:border-box} :root{color-scheme:dark;--bg:#10141b;--ink:#f4f6fb;--muted:#c2ccda;--faint:#a5b4c5;--line:#35404d;--sans:system-ui,"PingFang SC",sans-serif;--mono:Menlo,monospace;--ease:ease;--a:#6fe6d2}
+body{background:var(--bg);color:var(--ink);font:16px/1.8 var(--sans);margin:0}a{color:inherit;text-decoration:none}a:hover,a:focus-visible{color:var(--a)}nav,article,footer,.intro,.list{width:min(1100px,90%);margin:auto}nav,footer{display:flex;align-items:center;gap:24px;padding:17px 0;font-size:14px}nav strong,footer span{margin-right:auto;font:700 16px var(--mono)}strong,b,small{color:var(--a)}.intro{display:grid;grid-template-columns:1.1fr 1fr;gap:6%;align-items:center;padding:62px 0}.band{background:linear-gradient(110deg,#172c32,#10141b);border-block:1px solid #283c44}h1,h2,p{margin:0}h1{font-size:clamp(30px,3.4vw,45px);line-height:1.4;letter-spacing:-.04em}p{color:var(--muted);margin-top:12px}small,.list{font:13px/1.7 var(--mono);letter-spacing:.04em}.list{display:flex;flex-wrap:wrap;gap:14px 30px;padding:28px 0;color:var(--a)}article{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:6%;border-top:1px solid var(--line);padding:52px 0}article:target small{background:var(--a);color:var(--bg);padding:4px}img{display:block;width:100%;border-radius:6px}h2{font-size:clamp(25px,3vw,37px);line-height:1.3;margin-top:10px}footer{border-top:1px solid var(--line);padding-block:34px}article p a{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:750px){nav,footer{gap:13px;font-size:13px}nav strong,footer span{font-size:13px}article,.intro{grid-template-columns:1fr;gap:22px;padding:32px 0}.list{gap:10px 16px}.game-start small{letter-spacing:0}.open-in{padding-inline:14px!important}}
+</style></head><body id="top"><nav><strong>✦ ShawVentus</strong><a href="#work">作品</a><a href="#ai4games">AI4Games</a><a href="https://github.com/ShawVentus">GitHub ↗</a></nav><main>  <style>
+  .opening { position: relative; height: clamp(300px, 42vh, 420px); overflow: hidden; }
+  .opening .stage { position: absolute; inset: 0; overflow: hidden; background: var(--bg); opacity: .75; transition: opacity .4s; }
+  .opening.playing .stage { opacity: .35; }
+  .game-cv { position: absolute; inset: 0; z-index: 2; touch-action: none; }
+  .open-in { position: absolute; z-index: 3; inset: 0; display: flex; align-items: center; justify-content: center; gap: 56px; padding: 56px 24px 0; pointer-events: none; }
+  .open-in > * { pointer-events: auto; }
+  .game-ui { display: grid; justify-items: start; gap: 14px; text-align: left; max-width: 380px; }
+  .game-ui[hidden] { display: none; }
+  .game-msg { margin: 0; font: 500 15px/1.9 var(--sans); color: var(--muted); }
+  @media (max-width: 640px) { .game-ui { justify-items: center; text-align: center; } }
+  .game-msg b { color: var(--ink); font-family: var(--mono); }
+  .game-start { display: inline-flex; align-items: center; gap: 14px; min-height: 56px; padding: 10px 20px; background: rgba(21, 26, 34, .9); border: 1px solid var(--line); border-radius: 12px; color: var(--ink); font: 600 16px var(--sans); cursor: pointer; transition: border-color .2s, transform .2s var(--ease); }
+  .game-start:hover, .game-start:focus-visible { border-color: var(--c-active); transform: translateY(-2px); }
+  kbd { display: inline-block; padding: 3px 8px; border: 1px solid var(--line); border-bottom-width: 3px; border-radius: 6px; background: #0b0e13; font: 600 12px/1.4 var(--mono); color: var(--ink); }
+  .game-start kbd { font-size: 13px; padding: 5px 10px; }
+  .game-start small { display: block; font: 400 12px var(--sans); color: var(--faint); text-align: left; }
+  .game-hint { font-size: 13px; color: var(--faint); }
+  .game-toast { position: absolute; z-index: 3; left: 50%; top: 96px; margin: 0; padding: 8px 16px; translate: -50% 0; border: 1px solid var(--c-active); border-radius: 8px; background: rgba(16, 20, 27, .9); font: 600 14px var(--sans); color: var(--ink); white-space: nowrap; opacity: 0; pointer-events: none; }
+  .game-toast.show { animation: toast 2.6s ease-out both; }
+  @keyframes toast { 0% { opacity: 0; translate: -50% 10px; } 10%, 75% { opacity: 1; translate: -50% 0; } 100% { opacity: 0; translate: -50% -8px; } }
+  /* the grip on the bottom edge: drag it to make the strip taller or shorter */
+  .game-grip { position: absolute; z-index: 4; left: 0; right: 0; bottom: 0; height: 24px; display: grid; place-items: center; cursor: ns-resize; touch-action: none; user-select: none; background: linear-gradient(transparent, rgba(16, 20, 27, .92) 70%); font: 600 11px var(--mono); letter-spacing: .08em; color: var(--faint); transition: color .2s; }
+  .game-grip span { opacity: .55; transition: opacity .2s; }
+  .game-grip:hover, .game-grip:focus-visible, .game-grip.on { color: var(--c-active); }
+  .game-grip:hover span, .game-grip:focus-visible span, .game-grip.on span { opacity: 1; }
+  .game-grip:focus-visible { outline-offset: -2px; }
+  /* the bomb button: only where there is no keyboard to press Space on */
+  .game-bomb { position: absolute; z-index: 4; right: 14px; bottom: 34px; min-width: 76px; min-height: 48px; padding: 0 12px; border: 1px solid var(--c-active); border-radius: 8px; background: rgba(16, 20, 27, .85); color: var(--c-active); font: 700 13px var(--mono); }
+  .game-bomb:disabled { border-color: var(--line); color: var(--faint); }
+  .game-bomb[hidden] { display: none; }
+  @media (hover: hover) and (pointer: fine) { .game-bomb { display: none; } }
+  .opening.playing { cursor: none; } .opening.playing.paused, .opening.playing:has(.game-ui:not([hidden])) { cursor: auto; }
+  .opening.playing .game-grip { cursor: ns-resize; }
+  .game-hud { position: absolute; z-index: 3; left: 24px; top: 72px; margin: 0; font: 600 13px var(--mono); color: var(--muted); }
+  .game-hud i { font-style: normal; margin-right: 18px; white-space: nowrap; }
+  .game-hud u { text-decoration: none; color: var(--muted); }
+  .game-hud .gh-w, .game-hud .gh-s { color: var(--ink); } .game-hud .gh-h { color: #FF8FB3; } .game-hud .gh-x { color: #4FE39A; } .game-hud .gh-b { color: #FF5A5A; } .game-hud .gh-m { color: var(--faint); }
+  @media (max-width: 620px) { .game-hud { left: 12px; font-size: 12px; } .game-hud i { margin-right: 9px; } }
+  </style>
+  <section class="opening" data-component="scene-stars" aria-label="开屏小游戏">
+    <div class="stage"></div>
+    <div class="open-in">
+      <div class="game-ui">
+        <p class="game-msg">你好，我是肖文添。<br>试试用左右键驾驶飞船。按 P 暂停，Esc 退出。</p>
+        <button class="game-start" type="button"><kbd>空格</kbd><span>起飞<small>← → / 鼠标移动 · 自动开火 · 穿过闸门选择强化</small></span></button>
+      </div>
+    </div>
+    <p class="game-hud" hidden></p>
+  </section>
+
+
+<div class="band"><section class="intro"><div><small>肖文添　/　WENTIAN XIAO</small><h1>用 AI 做游戏，<br>也研究 <b>AI 怎么做游戏。</b></h1></div><div><p>同济大学硕士在读，喜欢历史策略和沙盒游戏。我关心玩家怎样从规则里找到意想不到的选择，也想知道 AI 改完一款游戏后，谁来判断它是否真的变好了。</p></div></section></div>
+<div class="list" id="work"><a href="#fetch-duel">01 汪汪冰壶</a><a href="#kestrel">02 Operation Kestrel</a><a href="#shangui">03 山鬼</a><a href="#ai4games">04 AI4Games</a></div>
+<article id="fetch-duel"><div><small>01 / 玩法设计　·　周赛黑客松第一名</small><h2>汪汪冰壶</h2><p>如果下一球从小狗捡到上一球的位置开始找，你还会抢第一分吗？</p><p>队友提出让自家小狗捡球。我设计了 2–4 人轮流投球的规则，用 Claude Code 在约一小时内做出原型。小狗按绕墙后的最短路选球，最多连捡三球。你可以让对手先得一分，借此把小狗引向自己的两球。团队在 10 支队伍中获得第一。</p></div><a href="images/fetch-duel.jpg"><img src="images/fetch-duel.jpg" alt="汪汪冰壶的俯视场地、障碍和不同颜色的球"></a></article>
+<article id="kestrel"><div><small>02 / 浏览器 FPS　·　AI 迭代实验</small><h2>Operation Kestrel</h2><p>按着前进键顶住墙，角色不动，脚步声却还在响。如果修复后完全静音，单测顶墙这一项也能过。于是我又加了正常前进和沿墙侧移，确认两种移动仍有声音。</p><p>我跟踪了 15 轮 AI 开发，试玩其中四版，另将 12 张截图打乱盲评。画面进步可以从截图比较，移动和声音的配合还得进游戏验收。</p></div><a href="images/kestrel-v16.jpg"><img src="images/kestrel-v16.jpg" alt="Operation Kestrel 集装箱场景的第一人称视角"></a></article>
+<article id="shangui"><div><small>03 / ASCII 动作冒险　·　关卡设计</small><h2>山鬼</h2><p>我把沿途学到的引魂灯和水放进最终战，让玩家在战斗中完成三座祭坛的净化。</p><p>同一份设计稿交给两套 AI 工作流。亲自打通其中一版时，我发现降低难度后，连续普攻就足以击败守卫。格挡与闪避还在，玩家却少了主动使用它们的理由。</p></div><a href="images/shangui-boss.jpg"><img src="images/shangui-boss.jpg" alt="山鬼最终战的两幅场景对照"></a></article>
+<article id="ai4games"><div><small>04 / 评测设计与协作工具</small><h2>AI4Games</h2><p>我把首版表现、自主发现问题、提示后修复和换场景复用分开记录。每次判断都要追溯到具体的版本和试玩反馈。</p></div><div><p>发起 game-rubric-mining，一次分析覆盖 15 个版本和 300 轮对话，从 270 条反馈中提炼出 52 条候选检查项，再用修改前后的版本检验。</p><p>为约 30 人的志愿者社区搭建协作中台，提交并合入 10 个共享技能。会议纪要改动后重新送审，发送中断后只给没收到的人补发。</p></div></article>
+</main><footer><span>肖文添 · ShawVentus</span><a href="https://github.com/ShawVentus">GitHub ↗</a><a href="#top">回到顶部 ↑</a></footer>
+<script src="components/core.js"></script><script src="components/scene-stars.js"></script><script src="components/game.js"></script>
+<script>HC.mountAll(); HC.spaceGame(document.querySelector('.opening'));</script></body></html>
