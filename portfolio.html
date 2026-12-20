@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-zones="5" data-bigv="c">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -13,7 +13,6 @@
 <style>
 .wrap { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
 .d1 { --c: var(--ch1); } .d2 { --c: var(--ch2); } .d3 { --c: var(--ch3); } .d4 { --c: var(--ch4); }
-.sample { font: 12px/1.6 var(--mono); color: var(--faint); margin: 0; }
 </style>
 </head>
 <body>
@@ -65,18 +64,16 @@
         <a class="id d3" href="#dir-3"><b>03</b><h2>团队协作</h2><p>我为约 30 人的志愿者社区<b class="k">独立搭了一整套协作系统</b>：中台、住在 Slack 里的 <b class="k">AI 同事</b>、会议纪要和 GPU 管理，彼此打通。</p><em>4 个项目</em></a>
         <a class="id d4" href="#dir-4"><b>04</b><h2>AI 原生的日常</h2><p>我把自己的日常也按 <b class="k">AI 原生</b>的方式搭：小工具都接在一个<b class="k">个人中台</b>上，它管着我所有的 context。</p><em>3 个项目</em></a>
       </nav>
-      <p class="sample">所有文字都是占位；同一个项目可以出现在几个方向里，点进去是同一个案例页</p>
     </div>
   </section>
 
   <style>
   .dir { padding: 110px 0 96px; scroll-margin-top: 56px; }
-  .dir-h { display: grid; grid-template-columns: auto auto minmax(20px, 1fr) auto; align-items: center; gap: 18px; }
-  .dir-h b { font: 800 clamp(44px, 6vw, 72px)/1 var(--wide); color: var(--c); }
+  .dir-h { display: grid; grid-template-columns: auto minmax(20px, 1fr) auto; align-items: center; gap: 18px; }
   .dir-h h2 { margin: 0; font-size: clamp(28px, 3.8vw, 48px); line-height: 1.2; }
   .dir-h i { height: 0; border-top: 1px dashed var(--line); }
   .dir-h em { font: 500 14px var(--mono); font-style: normal; color: var(--c); white-space: nowrap; }
-  @media (max-width: 560px) { .dir-h { grid-template-columns: auto minmax(0, 1fr); } .dir-h i, .dir-h em { display: none; } }
+  @media (max-width: 560px) { .dir-h { grid-template-columns: minmax(0, 1fr); } .dir-h i, .dir-h em { display: none; } }
   .dir-d { margin: 14px 0 36px; max-width: 46em; color: var(--body); }
   .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
   @media (max-width: 960px) { .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
@@ -109,10 +106,10 @@
   .card:hover .t i:nth-child(2) { animation-delay: .07s; } .card:hover .t i:nth-child(3) { animation-delay: .14s; }
   @keyframes pop { from { opacity: 0; scale: .6; translate: 0 4px; } }
   </style>
-  <section class="dir d1 zone" id="dir-1" data-ch="1" data-zone="01 · 游戏设计" aria-labelledby="dir-1-t"><div class="wrap"><div class="dir-h" data-reveal="fade"><b>01</b><h2 id="dir-1-t">游戏设计</h2><i></i><em data-count></em></div><p class="dir-d" data-reveal>三款游戏都由我设计，用 AI 写代码、做美术和资产。这一组讲游戏本身：玩法、规则、手感和画面。</p><div class="cards" data-reveal-children data-reveal-order="columns" data-reveal-step="90" data-dir="1"></div></div></section>
-  <section class="dir d2 zone" id="dir-2" data-ch="2" data-zone="02 · 让 AI 做游戏" aria-labelledby="dir-2-t"><div class="wrap"><div class="dir-h" data-reveal="fade"><b>02</b><h2 id="dir-2-t">让 AI 做游戏</h2><i></i><em data-count></em></div><p class="dir-d" data-reveal>这一组不讲游戏本身，讲 AI 怎么做游戏、怎么考它：多个 AI 怎么分工，人的判断怎么变成能复用的检查。</p><div class="cards" data-reveal-children data-reveal-order="columns" data-reveal-step="90" data-dir="2"></div></div></section>
-  <section class="dir d3 zone" id="dir-3" data-ch="3" data-zone="03 · 团队协作" aria-labelledby="dir-3-t"><div class="wrap"><div class="dir-h" data-reveal="fade"><b>03</b><h2 id="dir-3-t">团队协作</h2><i></i><em data-count></em></div><p class="dir-d" data-reveal>这几张卡是同一套系统的不同部分：每个人通过 MCP 把自己的 AI 接进中台；会议纪要存进 Drive，AI 同事在 Slack 里发给每个人，中台算出每一步卡在哪。[待补：一张系统图]</p><div class="cards" data-reveal-children data-reveal-order="columns" data-reveal-step="90" data-dir="3"></div></div></section>
-  <section class="dir d4 zone" id="dir-4" data-ch="4" data-zone="04 · AI 原生的日常" aria-labelledby="dir-4-t"><div class="wrap"><div class="dir-h" data-reveal="fade"><b>04</b><h2 id="dir-4-t">AI 原生的日常</h2><i></i><em data-count></em></div><p class="dir-d" data-reveal>这一组是我自己的系统：日程、空间清理等小工具都接在一个个人中台上，数据放在 Google Drive，个人 Agent 能读能写。[待补：一张数据怎么流动的图]</p><div class="cards" data-reveal-children data-reveal-order="columns" data-reveal-step="90" data-dir="4"></div></div></section>
+  <section class="dir d1 zone" id="dir-1" data-ch="1" data-zone="01 · 游戏设计" aria-labelledby="dir-1-t"><div class="wrap"><div class="dir-h" data-reveal="fade"><h2 id="dir-1-t">游戏设计</h2><i></i><em data-count></em></div><p class="dir-d" data-reveal>三款游戏都由我设计，用 AI 写代码、做美术和资产。这一组讲游戏本身：玩法、规则、手感和画面。</p><div class="cards" data-reveal-children data-reveal-order="columns" data-reveal-step="90" data-dir="1"></div></div></section>
+  <section class="dir d2 zone" id="dir-2" data-ch="2" data-zone="02 · 让 AI 做游戏" aria-labelledby="dir-2-t"><div class="wrap"><div class="dir-h" data-reveal="fade"><h2 id="dir-2-t">让 AI 做游戏</h2><i></i><em data-count></em></div><p class="dir-d" data-reveal>这一组不讲游戏本身，讲 AI 怎么做游戏、怎么考它：多个 AI 怎么分工，人的判断怎么变成能复用的检查。</p><div class="cards" data-reveal-children data-reveal-order="columns" data-reveal-step="90" data-dir="2"></div></div></section>
+  <section class="dir d3 zone" id="dir-3" data-ch="3" data-zone="03 · 团队协作" aria-labelledby="dir-3-t"><div class="wrap"><div class="dir-h" data-reveal="fade"><h2 id="dir-3-t">团队协作</h2><i></i><em data-count></em></div><p class="dir-d" data-reveal>这几张卡是同一套系统的不同部分：每个人通过 MCP 把自己的 AI 接进中台；会议纪要存进 Drive，AI 同事在 Slack 里发给每个人，中台算出每一步卡在哪。[待补：一张系统图]</p><div class="cards" data-reveal-children data-reveal-order="columns" data-reveal-step="90" data-dir="3"></div></div></section>
+  <section class="dir d4 zone" id="dir-4" data-ch="4" data-zone="04 · AI 原生的日常" aria-labelledby="dir-4-t"><div class="wrap"><div class="dir-h" data-reveal="fade"><h2 id="dir-4-t">AI 原生的日常</h2><i></i><em data-count></em></div><p class="dir-d" data-reveal>这一组是我自己的系统：日程、空间清理等小工具都接在一个个人中台上，数据放在 Google Drive，个人 Agent 能读能写。[待补：一张数据怎么流动的图]</p><div class="cards" data-reveal-children data-reveal-order="columns" data-reveal-step="90" data-dir="4"></div></div></section>
 
   <style>
   .lib { padding: 130px 0 40px; scroll-margin-top: 56px; }
@@ -173,7 +170,7 @@
 <script src="components/motion.js"></script>
 <script src="components/fx.js"></script>
 <script src="components/ux.js"></script>
-<script src="components/zones-lab.js"></script>
+<script src="components/zones.js"></script>
 <script src="components/ascii.js"></script>
 <script>
 {
