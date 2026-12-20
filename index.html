@@ -86,16 +86,25 @@
   .tags-a { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; font: 600 14px var(--mono); }
   .tags-a span { color: var(--c); }
   .tags-a span::before { content: "["; color: var(--faint); margin-right: 4px; } .tags-a span::after { content: "]"; color: var(--faint); margin-left: 4px; }
-  .log { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; font-size: 16px; line-height: 1.75; color: var(--body); }
-  .log li { display: grid; grid-template-columns: 22px minmax(0, 1fr); transition: color .2s, translate .3s var(--ease); }
-  .log li:hover { color: var(--ink); translate: 6px 0; }
-  .log li::before { content: ">"; font: 700 15px/1.75 var(--mono); color: var(--c); }
-  .log a, .xp a { color:var(--c); font-weight:600; text-underline-offset:4px; text-decoration-color:color-mix(in srgb,var(--c) 45%,transparent) }
-  .log a:hover, .xp a:hover { text-decoration-color:currentColor }
-  .log li.intro { display:block; color:var(--ink); font-weight:500 }
-  .log .intro::before { content:none }
-  .log .intro b { color:var(--c); font-weight:700 }
-  .log b { color: var(--ink); font-weight: 600; }
+  #me .me {grid-template-columns: minmax(0, 0.79fr) minmax(0,1.21fr);gap:clamp(32px,4vw,64px)}
+  #me .me-name {font-weight:900;line-height:1.15;letter-spacing:-.045em}
+  #me .me-alias {margin-top:6px}
+  #me .tags-a {gap:10px}
+  #me .tags-a span {border:1.5px solid var(--c);padding:7px 12px;border-radius:7px;box-shadow:0 3px 0 var(--c);font:700 14px var(--sans)}
+  #me .tags-a span::before,#me .tags-a span::after {content:none}
+  .welcome h2 {font-size:clamp(32px,3.25vw,46px);font-weight:900;line-height:1.2;letter-spacing:-.035em;color:var(--c);margin:0}
+  .welcome p {margin:13px 0 0;text-wrap:pretty}
+  .welcome .love {font-size:clamp(20px,1.75vw,25px);font-weight:800;line-height:1.45;color:var(--ink)}
+  .welcome .focus {font-size:clamp(17px,1.32vw,20px);font-weight:600;line-height:1.6;color:var(--ink);margin-top:8px}
+  .log {list-style:none;padding:0;margin:26px 0 0 6px;border-left:2px solid color-mix(in srgb,var(--c) 68%,transparent);font:500 15.5px/1.75 var(--sans);color:var(--body)}
+  .log li {position:relative;padding:0 0 16px 22px;text-wrap:pretty}
+  .log li:last-child {padding-bottom:0}
+  .log li::before {content:"";width:9px;height:9px;position:absolute;left:-7.5px;top:.48em;border:2px solid var(--c);border-radius:50%;background:var(--bg);transition:background-color .2s}
+  .log li:hover::before,.log li:focus-within::before {background:var(--c)}
+  .log a,.xp a {color:var(--c);font-weight:700;text-underline-offset:4px;text-decoration-color:color-mix(in srgb,var(--c) 45%,transparent)}
+  .log a:hover,.xp a:hover {text-decoration-color:currentColor}
+  .log b {color:var(--ink);font-weight:700}
+  @media(max-width:880px){#me .me {grid-template-columns:1fr;gap:50px}.welcome h2{font-size:clamp(25px,7.8vw,36px)}.log{font-size:15px}#me .tags-a span{font-size:13px;padding:6px 9px}}
   .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 64px; border: 1px solid var(--line); border-radius: 12px; }
   @media (max-width: 760px) { .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   .stat { display: grid; gap: 6px; padding: 22px 24px; border-left: 1px dashed var(--line); }
@@ -126,16 +135,20 @@
           <p class="me-tag">用 AI 做游戏，<br>也研究 <span>AI 怎么做游戏</span>。</p>
           <div class="tags-a"><span>游戏设计</span><span>AI 评测</span><span>智能体开发</span></div>
         </div>
-        <ul class="log" data-reveal-children="left">
-          <li class="intro">我以<b>专业第一、初试第一</b>的成绩考入<b>同济大学</b>，现攻读电子信息硕士学位，方向为人工智能与自动化工程。</li>
-          <li class="intro">我长期关注 <b>Agent（智能体）</b> 的发展及其在不同领域的应用。我在研究智能体的记忆一致性。比如，会议改期后，它能否同时更新日程和相关提醒？</li>
-          <li><span>在 <a href="project.html#benchmark@2">AI4Games</a> 研究 AI 怎么做游戏。我分别记录首版表现、AI 自己发现的问题、提示后修复的结果，以及换个场景能否复用。</span></li>
-          <li><span>用 Claude Code 和 Codex 做了三款游戏原型。<a href="project.html#fetch-duel@1">《汪汪冰壶》</a>约一小时做出可玩版本，团队在 10 支参赛队伍中拿到周赛黑客松第一名。</span></li>
-          <li><span>曾在<b>上海联和金融</b>做 AI 应用开发实习，参与金融咨询智能体的工具调用和多轮交互设计。</span></li>
-          <li><span>为黑客松项目 <a href="project.html#vvewell@4">Vvewell（参赛名 Knowell）</a> 做全栈开发，团队获 WAIC OPC 香港赛区第一名。</span></li>
-          <li><span>独立开发 <a href="project.html#easystat@4">EasySTAT</a> 和 <a href="project.html#arxivscout@4">ArxivScout</a>，帮人分析数据、筛选论文。后者累计服务约 <b>2,000 人次</b>。</span></li>
-          <li><span>我喜欢《十字军之王》和《骑马与砍杀》。同一套规则，为什么每个人都能玩出不同的故事？</span></li>
-        </ul>
+        <div class="welcome">
+          <div data-reveal-children>
+            <h2>欢迎来到我的作品集！</h2>
+            <p class="love">我热爱那些允许玩家创造自己故事的游戏。</p>
+            <p class="focus">我长期关注 Agent 的发展，也在探索 AI 能给游戏带来怎样的新体验。</p>
+          </div>
+          <ul class="log" data-reveal-children="left">
+            <li>在 <a href="project.html#benchmark@2">AI4Games</a>，我研究 AI 做游戏的能力。除了试玩首版，我还会记录哪些问题是 AI 自己发现的，哪些需要我提示，修好后换个场景是否还有效。</li>
+            <li>用 Claude Code 和 Codex 做了<b>三款游戏原型</b>。<a href="project.html#fetch-duel@1">《汪汪冰壶》</a>的首个可玩版本用时约一小时，团队在 10 支队伍中拿到周赛黑客松第一名。</li>
+            <li>我以<b>专业第一、初试第一</b>的成绩考入<b>同济大学</b>，现攻读电子信息硕士学位（人工智能与自动化工程方向）。我研究智能体的记忆一致性，也想探索游戏角色记住玩家的选择后，故事会怎样改变。</li>
+            <li>在<b>上海联和金融</b>实习期间，我参与了金融咨询智能体的研发。后来为黑客松项目 <a href="project.html#vvewell@4">Vvewell（Knowell）</a>做全栈开发，团队获 WAIC OPC 香港赛区第一名。</li>
+            <li>我还独立开发了 <a href="project.html#easystat@4">EasySTAT</a> 和 <a href="project.html#arxivscout@4">ArxivScout</a>，一个帮学生分析数据，一个每天筛选论文。后者累计服务约 <b>2,000 人次</b>。</li>
+          </ul>
+        </div>
       </div>
       <div class="stats" data-reveal-children>
         <div class="stat"><i>[≡]</i><div class="num-v"><span data-odo data-value="18" data-project-total>18</span></div><span class="l">收录项目</span></div>
