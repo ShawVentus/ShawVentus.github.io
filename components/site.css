@@ -1,0 +1,361 @@
+/* site.css — the page layer shared by index.html and portfolio.html, on top of components.css.
+   Dark star theme from the base page; three chapter colours (--ch1..3) come from the random palette. */
+:root {
+  --bg: #10141b; --panel: #151a22; --line: #252d39; --ink: #f3f4f6; --muted: #a4adbc; --faint: #8a94a3; --body: #b0b8c4;
+  --wide: "Unbounded", "Arial Black", system-ui, sans-serif;
+  --sans: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+  --sec-pt: 100px; --sec-pb: 160px; --sec-gap: 72px; --h2: 30px; --eng: 28px;
+  --ease: cubic-bezier(.2, 1, .3, 1);
+  color-scheme: dark;
+}
+@media (max-width: 1024px) { :root { --sec-gap: 56px; } }
+@media (max-width: 640px) { :root { --sec-gap: 44px; --h2: 24px; --eng: 18px; --sec-pt: 72px; --sec-pb: 112px; } }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 64px; }
+html, body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--sans); font-size: 16px; line-height: 1.8; overflow-x: clip; }
+:focus-visible { outline: 2px solid var(--c-active); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* nav + token HUD (the site-wide meta system, like huxx's XP bar) */
+.nav { padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); transition: background .3s; }
+.topbar .nav { position: fixed; }
+.hero .nav { position: fixed; }
+.hud { display: inline-flex; align-items: center; gap: 7px; font: 500 12px/1 var(--mono); color: var(--muted); white-space: nowrap; }
+.hud-cur { width: 7px; height: 13px; background: var(--c-active); box-shadow: 0 0 10px var(--c-active); animation: cr-blink 1s steps(1) infinite; }
+.hud-n { color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; }
+.hud-r { color: var(--c-active); font-style: normal; opacity: 0; transition: opacity .2s; }
+.hud-r.on { opacity: 1; }
+@media (max-width: 640px) { .hud-l { display: none; } }
+.nav a.on { color: var(--c-active); }
+.nav-logo b { white-space: nowrap; }
+.nav.solid { background: rgba(16, 20, 27, .92); border-bottom: 1px solid var(--line); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+
+/* typewriter (huxx timings: ~0.6s to type a word, ~0.3s to delete, 1.8s hold) */
+.tw { white-space: nowrap; }
+.tw-text { color: var(--c-active); }
+.tw-cur { display: inline-block; width: .5em; height: 1.05em; margin-left: 3px; vertical-align: -.15em; background: var(--c-active); box-shadow: 0 0 12px var(--c-active); animation: cr-blink 1s steps(1) infinite; }
+
+/* sections */
+.sec { max-width: 1040px; margin: 0 auto; padding: var(--sec-pt) 20px var(--sec-pb); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sec-gap); text-align: center; }
+.sec.full { max-width: none; padding-left: 0; padding-right: 0; }
+.sec-head { display: grid; gap: 20px; padding: 0 16px; }
+.eng { margin: 0; font: 800 var(--eng)/1 var(--wide); letter-spacing: .04em; color: #5d6776; text-transform: uppercase; }
+.sec h2 { margin: 0; font-size: var(--h2); font-weight: 600; line-height: 1.4; letter-spacing: -.02em; }
+.sec-head p { margin: 0 auto; color: var(--faint); max-width: 36em; }
+.eng .ch, .sec h2 .ch, .tide-name .ch, .big .ch { display: inline-block; will-change: transform; }
+.draft { font: 12px/1.6 var(--mono); color: var(--faint); }
+
+/* numbers */
+.nums { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px 16px; }
+@media (max-width: 640px) { .nums { grid-template-columns: minmax(0, 1fr); } }
+.num { display: grid; gap: 10px; justify-items: center; }
+.num-v { display: flex; align-items: baseline; justify-content: center; font: 800 clamp(40px, 5.4vw, 64px)/1.2 var(--wide); letter-spacing: -.02em; }
+.num-v small { font: 600 .32em/1 var(--sans); color: var(--muted); margin-left: .25em; letter-spacing: 0; }
+.num-l { color: var(--faint); font-size: 14px; }
+.odo { display: inline-flex; color: var(--c-active); }
+.odo-digit { display: inline-block; } .odo-win { display: block; height: 1.2em; overflow: hidden; position: relative; }
+.odo-strip { display: block; will-change: transform; } .odo-strip > span { display: block; height: 1.2em; text-align: center; }
+.odo-prev { position: absolute; top: -1.2em; left: 0; right: 0; opacity: 0; } .odo-sym { color: var(--c-bell); }
+
+/* chapter cards: one per layer, each with its own creature and colour; hover fills the card */
+.chaps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; text-align: left; }
+@media (max-width: 860px) { .chaps { grid-template-columns: minmax(0, 1fr); } }
+.chap { --c: var(--ch1); position: relative; display: flex; flex-direction: column; gap: 10px; padding: 0 24px 24px; border: 1px solid var(--line); border-radius: 14px; background: #0b0e13; color: var(--ink); text-decoration: none; overflow: hidden; transition: border-color .25s var(--ease), background-color .25s var(--ease), transform .25s var(--ease); }
+.chap:hover, .chap:focus-visible { border-color: var(--c); background: color-mix(in srgb, var(--c) 12%, #0b0e13); transform: translateY(-4px); }
+.chap-stage { position: relative; height: 170px; margin: 0 -24px 4px; border-bottom: 1px dashed var(--line); }
+.chap-n { font: 800 34px/1 var(--wide); color: var(--c); }
+.chap h3 { margin: 0; font-size: 21px; font-weight: 600; line-height: 1.4; }
+.chap p { margin: 0; color: var(--body); font-size: 15px; line-height: 1.75; }
+.chap-go { margin-top: auto; padding-top: 8px; font: 500 13px var(--mono); color: var(--c); }
+.chap-go::after { content: " →"; display: inline-block; transition: transform .25s var(--ease); }
+.chap:hover .chap-go::after { transform: translateX(4px); }
+
+/* project cards (shared): dark panel, tags tilted like the base page, colour from the card's chapter */
+.pcard { --c: var(--ch1); position: relative; box-sizing: border-box; padding: 52px 24px 22px; display: flex; flex-direction: column; gap: 12px; text-align: left; background: #0b0e13; border: 1px solid var(--line); border-radius: 14px; color: var(--ink); text-decoration: none; transition: border-color .2s, box-shadow .25s var(--ease); }
+.pcard:hover, .pcard:focus-visible { border-color: var(--c); box-shadow: 0 0 0 1px var(--c), 0 18px 40px -18px color-mix(in srgb, var(--c) 55%, transparent); }
+.pcard h3 { margin: 0; font-size: 21px; font-weight: 600; line-height: 1.35; }
+.pcard p { margin: 0; color: var(--body); font-size: 15px; line-height: 1.75; }
+.pcard .meta { margin-top: auto; display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font: 12px/1.4 var(--mono); color: var(--faint); }
+.pcard .metric { font: 800 17px/1.2 var(--wide); color: var(--c); }
+.tags { position: absolute; top: -16px; right: -8px; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; max-width: 92%; }
+.tag { padding: 5px 12px; border-radius: 6px; border: 1px solid currentColor; background: #12161d; font: 700 13px/1.2 var(--sans); box-shadow: 0 6px 14px rgba(0,0,0,.45); color: var(--c); }
+.tag:nth-child(1) { transform: rotate(-6deg); } .tag:nth-child(2) { transform: rotate(4deg) translateY(4px); } .tag:nth-child(3) { transform: rotate(-3deg) translateY(10px); }
+.c1 { --c: var(--ch1); } .c2 { --c: var(--ch2); } .c3 { --c: var(--ch3); }
+
+/* footer */
+.tide { position: relative; height: clamp(420px, 44vw, 620px); overflow: hidden; }
+.tide .stage { position: absolute; inset: 0; overflow: hidden; background: var(--bg); -webkit-mask-image: linear-gradient(transparent, #000 140px); mask-image: linear-gradient(transparent, #000 140px); }
+.tide-name { position: absolute; z-index: 2; left: 0; right: 0; top: 24%; transform: translateY(-50%); text-align: center; font: 800 clamp(28px, 4vw, 58px)/1 var(--wide); letter-spacing: .01em; white-space: nowrap; pointer-events: none; }
+.tide-cta { position: absolute; z-index: 2; left: 50%; top: calc(24% + clamp(40px, 5vw, 70px)); transform: translateX(-50%); font: 500 14px var(--mono); color: var(--ink); text-decoration: none; border: 1px solid var(--line); border-radius: 6px; padding: 9px 18px; background: rgba(16,20,27,.6); white-space: nowrap; cursor: pointer; min-height: 44px; }
+.tide-cta:hover, .tide-cta:focus-visible { color: var(--c-accent); border-color: var(--c-accent); }
+.tide-meta { position: absolute; z-index: 2; left: 16px; right: 16px; bottom: 22px; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 22px; font: 12px/1.6 var(--mono); color: var(--faint); }
+.tide-meta a { color: var(--muted); text-decoration: none; } .tide-meta a:hover { color: var(--c-active); }
+
+/* ---- social links (top bar and footer band) ---- */
+.soc { display: flex; align-items: center; gap: 4px; }
+.nav nav + .soc { margin-left: 8px; padding-left: 14px; border-left: 1px solid var(--line); }
+.soc-a { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 6px; color: var(--muted) !important; transition: color .2s, background-color .2s; }
+.soc-a svg { width: 17px; height: 17px; fill: currentColor; }
+.soc-a svg[fill="none"] { fill: none; }
+.soc-a:hover, .soc-a:focus-visible { color: var(--c-active) !important; background: rgba(255, 255, 255, .05); }
+@media (max-width: 760px) { .nav .soc { display: none; } }
+
+/* ---- picture slots: shown until a real logo / icon / screenshot is dropped in ---- */
+.logo-slot { flex: none; display: inline-grid; place-items: center; width: 52px; height: 52px; border: 1px dashed var(--line); border-radius: 8px; font: 600 10px var(--mono); color: var(--faint); background: #0f1319; overflow: hidden; }
+.logo-slot img { width: 100%; height: 100%; object-fit: contain; }
+.ico { flex: none; display: inline-grid; place-items: center; width: 16px; height: 16px; border: 1px dashed var(--line); border-radius: 3px; }
+.ico img { width: 100%; height: 100%; object-fit: contain; }
+
+/* ---- footer band: who I am, where to go, where to find me ---- */
+.foot { border-top: 1px solid var(--line); padding: 56px 0 8px; }
+.foot-in { max-width: 1120px; margin: 0 auto; padding: 0 24px; display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, .8fr) auto; gap: 40px; align-items: start; }
+@media (max-width: 900px) { .foot-in { grid-template-columns: minmax(0, 1fr) auto; } }
+@media (max-width: 560px) { .foot-in { grid-template-columns: minmax(0, 1fr); } }
+.foot h3 { margin: 0 0 10px; font-size: 20px; font-weight: 700; }
+.foot p { margin: 0 0 14px; color: var(--body); font-size: 15px; }
+.foot-more { font: 500 13px var(--mono); color: var(--c-active); text-decoration: none; }
+.foot-more:hover { text-decoration: underline; text-underline-offset: 4px; }
+.foot ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; font-size: 15px; }
+.foot ul a { color: var(--muted); text-decoration: none; }
+.foot ul a::before { content: "> "; font-family: var(--mono); color: var(--faint); }
+.foot ul a:hover { color: var(--c-active); }
+
+/* ---- scroll reveal (driven by motion.js) ----
+   `translate` / `scale` are used instead of `transform`, so an element's own hover transform still works;
+   the entrance has no end keyframe, so it lands on whatever the element's own styles say. */
+html.motion-ready [data-reveal]:not(.is-in),
+html.motion-ready [data-reveal-children] > :not(.is-in) { opacity: 0; }
+[data-reveal="down"], [data-reveal-children="down"] > * { --ry: -24px; }
+[data-reveal="left"], [data-reveal-children="left"] > * { --rx: -24px; --ry: 0px; }
+[data-reveal="right"], [data-reveal-children="right"] > * { --rx: 24px; --ry: 0px; }
+[data-reveal="scale"], [data-reveal-children="scale"] > * { --rs: .92; --ry: 0px; }
+[data-reveal="fade"], [data-reveal-children="fade"] > * { --ry: 0px; }
+html.motion-ready .is-in { animation: rv-in .56s cubic-bezier(.2, .9, .25, 1) var(--rd, 0ms) backwards; }
+html.motion-ready .is-out { animation: rv-out .28s ease-in forwards; }
+@keyframes rv-in { from { opacity: 0; translate: var(--rx, 0px) var(--ry, 24px); scale: var(--rs, 1); } }
+@keyframes rv-out { to { opacity: 0; translate: 0 var(--ey, 10px); } }
+
+/* ---- nav: a line that slides under the link of the section on screen ---- */
+.nav nav { position: relative; }
+.nav-ind { position: absolute; left: 0; bottom: -7px; height: 2px; width: 0; border-radius: 1px; background: var(--c-active); opacity: 0; pointer-events: none;
+  transition: transform .38s cubic-bezier(.3, .9, .3, 1), width .38s cubic-bezier(.3, .9, .3, 1), opacity .2s, background-color .3s; }
+.nav-ind.show { opacity: 1; }
+
+/* ---- going between the two pages: the old page lifts away, the new one rises in; the top bar stays put ---- */
+@view-transition { navigation: auto; }
+.topbar .nav { view-transition-name: topbar; }
+::view-transition-old(root) { animation: vt-out .2s ease-in both; }
+::view-transition-new(root) { animation: vt-in .42s cubic-bezier(.2, .9, .25, 1) .16s both; }
+@keyframes vt-out { to { opacity: 0; transform: translateY(-12px); } }
+@keyframes vt-in { from { opacity: 0; transform: translateY(18px); } }
+@media (prefers-reduced-motion: reduce) {
+  .nav-ind { transition: none; }
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}
+
+/* ---- section titles in the big-title style: heavy, tight, and each character pushable (HC.pushHeads) ---- */
+.head h2, .dir-h h2, .chap-h h2 { font-weight: 900; letter-spacing: -.01em; }
+.head .ch, .dir-h .ch, .chap-h .ch { display: inline-block; will-change: transform; }
+
+/* ---- titles arrive one character at a time ----
+   every pushable title (HC.pushText) carries --i on its characters; when the title's reveal fires, they rise in
+   turn, starting in the accent colour. Uses translate, so it never fights the push effect's transform. */
+html.motion-ready .is-in .ch { animation: ch-in .55s cubic-bezier(.2, .9, .25, 1) calc(var(--rd, 0ms) + var(--i, 0) * 32ms) backwards; }
+@keyframes ch-in { from { opacity: 0; translate: 0 .55em; color: var(--c-active); } }
+
+/* ---- cards lean toward the pointer (fx.js sets --rx --ry --lift every frame) ---- */
+.tilt.tilt, .tilt.tilt:hover, .tilt.tilt:focus-visible { transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(var(--lift, 0px)); transition-property: opacity, filter, border-color, background-color, color; }
+
+/* ================= ux (ux.js) ================= */
+/* reading progress */
+.prog { position: fixed; z-index: 30; inset: 0 0 auto 0; height: 2px; pointer-events: none; }
+.prog i { display: block; height: 100%; background: var(--c-active); transform: scaleX(0); transform-origin: 0 50%; transition: background-color .3s; box-shadow: 0 0 8px var(--c-active); }
+/* back to top */
+.totop { position: fixed; z-index: 20; right: max(18px, env(safe-area-inset-right, 0px)); bottom: max(18px, env(safe-area-inset-bottom, 0px)); width: 46px; height: 46px; border: 1px solid var(--line); border-radius: 8px; background: rgba(16, 20, 27, .92); color: var(--ink); font: 700 18px var(--mono); cursor: pointer; opacity: 0; visibility: hidden; translate: 0 10px; transition: opacity .25s, translate .3s var(--ease), visibility 0s .25s, border-color .2s, color .2s; }
+.totop.show { opacity: 1; visibility: visible; translate: 0 0; transition: opacity .25s, translate .3s var(--ease), visibility 0s, border-color .2s, color .2s; }
+.totop:hover, .totop:focus-visible { border-color: var(--c-active); color: var(--c-active); }
+/* the top bar steps aside on the way down */
+.topbar .nav { transition: background .3s, translate .35s var(--ease); }
+.topbar .nav.away { translate: 0 -110%; }
+/* the pointer carries a soft light across cards (fx.js sets --mx --my) */
+.tilt.tilt, .tilt.tilt:hover, .tilt.tilt:focus-visible { background-image: radial-gradient(280px circle at var(--mx, -999px) var(--my, -999px), color-mix(in srgb, var(--c, var(--c-active)) 14%, transparent), transparent 70%); }
+/* jump menu */
+.nav-k { display: inline-flex; align-items: center; gap: 8px; min-height: 32px; padding: 0 10px; border: 1px solid var(--line); border-radius: 6px; background: rgba(11, 14, 19, .6); color: var(--muted); font: 500 13px var(--mono); cursor: pointer; transition: color .2s, border-color .2s; }
+.nav-k:hover, .nav-k:focus-visible { color: var(--ink); border-color: var(--c-active); }
+.nav-k kbd { padding: 1px 6px; border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 4px; background: #0b0e13; font: 600 11px/1.5 var(--mono); color: var(--muted); }
+.nav-k .n { display: none; }
+@media (max-width: 900px) { .nav-k kbd { display: none; } }
+@media (max-width: 640px) { .nav-k { min-height: 40px; } .nav-k .w { display: none; } .nav-k .n { display: inline; } .topbar .nav-cta { margin-left: 0; } .nav-k { margin-left: auto; } }
+html.jump-open { overflow: hidden; }
+.jump { position: fixed; z-index: 50; inset: 0; display: grid; justify-items: center; align-items: start; padding: min(18vh, 140px) 16px 16px; background: rgba(8, 10, 14, .62); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); animation: jump-bg .18s ease-out; }
+.jump[hidden] { display: none; }
+.jump-p { width: min(600px, 100%); border: 1px solid var(--line); border-radius: 10px; background: #0d1117; box-shadow: 0 30px 80px rgba(0, 0, 0, .55); overflow: hidden; animation: jump-in .28s cubic-bezier(.2, .9, .25, 1); }
+@keyframes jump-bg { from { opacity: 0; } }
+@keyframes jump-in { from { opacity: 0; translate: 0 -10px; scale: .98; } }
+.jump-in { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 14px 16px; border-bottom: 1px dashed var(--line); }
+.jump-in span { font: 700 16px var(--mono); color: var(--c-active); }
+.jump-in input { width: 100%; border: 0; outline: 0; background: none; color: var(--ink); font: 500 16px var(--sans); }
+.jump-in input::placeholder { color: var(--faint); }
+.jump kbd { padding: 2px 7px; border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 4px; background: #0b0e13; font: 600 11px/1.5 var(--mono); color: var(--muted); }
+.jump-l { list-style: none; margin: 0; padding: 6px; max-height: min(52vh, 420px); overflow-y: auto; overscroll-behavior: contain; }
+.jump-l li { display: grid; grid-template-columns: 52px minmax(0, 1fr) auto; align-items: center; gap: 10px; min-height: 42px; padding: 0 12px; border-radius: 6px; cursor: pointer; }
+.jump-l small { font: 500 12px var(--mono); color: var(--faint); }
+.jump-l span { font-size: 15px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.jump-l em { font: 500 12px var(--mono); font-style: normal; color: var(--faint); }
+.jump-l li[aria-selected="true"] { background: color-mix(in srgb, var(--c-active) 14%, transparent); box-shadow: inset 2px 0 0 var(--c-active); }
+.jump-l li.none { display: block; padding: 14px 12px; color: var(--muted); cursor: default; }
+.jump-h { display: flex; align-items: center; gap: 6px; margin: 0; padding: 10px 16px; border-top: 1px dashed var(--line); font: 500 12px var(--sans); color: var(--faint); }
+@media (max-width: 640px) { .jump { padding-top: 72px; } .jump-h { display: none; } }
+
+/* ================= zones: making one section visibly end and the next begin =================
+   A section with class "zone" (and --c, its colour) gets four things:
+   1. its own tint: the background is the section colour mixed into the page's dark, strongest at the top,
+      so where two sections meet a pale edge of one sits against the deep top of the next;
+   2. a solid 2px line in its colour along the top, with a soft glow above it;
+   3. a tab hanging from that line with the section's number and name (data-zone="02 · EXPERIENCE"),
+      filled with the colour, like the tab of a folder; it drops into place as the section scrolls in;
+   4. a strip of slashes along the line, fading out to the right and drifting slowly.
+   --wrap is the width of the page's content column, so the tab lines up with the text below it. */
+.zone { position: relative; border-top: 2px solid var(--c); box-shadow: 0 -14px 34px -18px color-mix(in srgb, var(--c) 70%, transparent);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--c) 13%, var(--bg)) 0, color-mix(in srgb, var(--c) 6.5%, var(--bg)) 300px, color-mix(in srgb, var(--c) 3%, var(--bg)) 100%); }
+.zone::before { content: attr(data-zone); position: absolute; z-index: 1; top: -2px; left: max(24px, calc(50% - var(--wrap, 1180px) / 2 + 24px)); padding: 6px 14px 7px; border-radius: 0 0 7px 7px; background: var(--c); color: var(--bg); font: 800 11.5px/1 var(--mono); letter-spacing: .14em; white-space: nowrap; }
+.zone::after { content: "////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////"; position: absolute; top: 2px; left: 0; right: 0; height: 18px; overflow: hidden; white-space: nowrap; pointer-events: none; font: 700 12px/18px var(--mono); letter-spacing: .32em; color: color-mix(in srgb, var(--c) 46%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, #000 0, #000 30%, transparent 78%); mask-image: linear-gradient(90deg, #000 0, #000 30%, transparent 78%); animation: zone-drift 28s linear infinite; }
+@keyframes zone-drift { to { text-indent: -15.84px; } }      /* one slash pitch (0.6em + 0.32em at 12px, twice over rounds cleanly): the strip seems to run on */
+@supports (animation-timeline: view()) {
+  .zone::before { animation: zone-tab linear both; animation-timeline: view(); animation-range: entry 0% entry 55%; }
+  @keyframes zone-tab { from { translate: 0 -100%; opacity: 0; } }
+}
+/* the band before the footer and the footer itself are their own, neutral zone */
+.foot { background: #0a0d12; }
+@media (prefers-reduced-motion: reduce) { .zone::after, .zone::before { animation: none; } }
+
+/* ================= zones lab: five ways to mark where a section begins =================
+   Temporary, for comparing. zones-lab.js puts a small switcher at the bottom left and sets
+   <html data-zones="1…5">; style 1 is the plain .zone rules above. Each section needs data-zone="02 · NAME"
+   (zones-lab.js derives data-n="02" and data-big="NAME" from it). When one is chosen, the other blocks,
+   zones-lab.js and the switcher can go.
+     1 标签页     tint, a coloured line, a hanging tab, a strip of slashes
+     2 叠卡       every section is a sheet with round top corners laid over the one before, with a deep
+                  tint and its number set huge and faint in the corner
+     3 字符溶解   rows of characters above the section thicken from dots to @ until they become its solid edge
+     4 终端轨道   a bright rail down the left edge and a box-drawing rule carrying the name: ┌── 02 · NAME ────
+     5 大字       the section's name as a banner built from characters (zones-lab.js makes it), creeping sideways slowly */
+.zone > * { position: relative; z-index: 1; }
+.zl { position: fixed; z-index: 26; left: max(14px, env(safe-area-inset-left, 0px)); bottom: max(14px, env(safe-area-inset-bottom, 0px)); display: flex; flex-wrap: wrap; align-items: center; gap: 4px; max-width: calc(100vw - 90px); padding: 6px 8px; border: 1px dashed var(--line); border-radius: 8px; background: rgba(11, 14, 19, .94); font: 500 12px var(--mono); color: var(--faint); }
+.zl span { margin: 0 6px 0 4px; }
+.zl button { min-height: 34px; padding: 0 10px; border: 1px solid var(--line); border-radius: 4px; background: none; color: var(--muted); font: inherit; cursor: pointer; }
+.zl button:hover { color: var(--ink); border-color: var(--c-active); }
+.zl button[aria-pressed="true"] { color: var(--bg); background: var(--c-active); border-color: var(--c-active); font-weight: 700; }
+@media (max-width: 640px) { .zl span { display: none; } .zl button { padding: 0 8px; } .zl button i { display: none; } }
+.zl button i { font-style: normal; margin-left: 5px; }
+
+/* ---- 2 叠卡 ---- */
+html[data-zones="2"] .zone { border-top: 0; margin-top: -36px; border-radius: 36px 36px 0 0; padding-top: 136px; overflow: clip; box-shadow: 0 -26px 60px -12px rgba(0, 0, 0, .7), inset 0 1.5px 0 color-mix(in srgb, var(--c) 80%, transparent);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--c) 25%, var(--bg)) 0, color-mix(in srgb, var(--c) 13%, var(--bg)) 60%, color-mix(in srgb, var(--c) 10%, var(--bg)) 100%); }
+html[data-zones="2"] .zone { padding-bottom: 132px; }
+html[data-zones="2"] .zone::before { top: 40px; padding: 8px 16px; border: 1px solid var(--c); border-radius: 999px; background: none; color: var(--c); animation: none; }
+html[data-zones="2"] .zone::after { content: attr(data-n); top: 4px; left: auto; right: max(20px, calc(50% - var(--wrap, 1180px) / 2 + 20px)); height: auto; overflow: visible; font: 800 clamp(120px, 17vw, 230px)/1 var(--wide); letter-spacing: -.04em; text-indent: 0; color: color-mix(in srgb, var(--c) 15%, transparent); -webkit-mask-image: none; mask-image: none; animation: none; }
+
+/* ---- 3 字符溶解 ---- */
+html[data-zones="3"] .zone { border-top: 6px solid var(--c); box-shadow: none;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--c) 18%, var(--bg)) 0, color-mix(in srgb, var(--c) 7%, var(--bg)) 380px, color-mix(in srgb, var(--c) 4%, var(--bg)) 100%); }
+html[data-zones="3"] .zone::before { top: 0; }
+html[data-zones="3"] .zone::after { content: "    ' . . .   .     .     . . ' ' .   .   ' .   .   . .   .     ' .   .       '     .       .   .     .     .   . .   .     ' .   '   '   '         .   .       '   . '     . .   '       ' ' . . .         .     '   ' . .   ' . . . . . .   .   . '   . ' .   . '       . ' .       .   ' ' ' .   ' '       '     . '   . '     .       .   . '   " "\A" ". ' ' - . -   '     ' . =     = = = - - =   - - - - - - = - - . - . - . - '   - - -   .   - '   - - .   - . = ' '   ' - - - - - - - ' - . - = ' = ' - = .   - .   ' . =   -   ' = - = '   ' . ' .       ' = .   . . - = . .   - ' = - - ' - ' . =   ' - = ' ' - . - . - . ' . -     - - = ' = - = - - = . - . - = ' - = - - - = - = . . . - .   - = " "\A" "= - - + # * = - - = + + # # + - # = + = = + * = * - = - * * - + = + # * + # - - + - = - = - - + + = - + = = = + - # + - + * # - - - + + - + = = * + + - + - + + + * - - - - = # * + - - + - = # - * - = + = + + + + * + # = + + = # * + = # # # * = * = + = # + + + = # = = # + - + * + = * * + # * + * - + + # + + * - - * - + + = + + * * + = * = " "\A" "# @ @ # % * * * # @ @ # @ # @ % # # @ # @ # @ # * % # @ # # # @ * # @ * % # * @ % # % @ # % % @ @ @ * % @ # * @ % @ @ # @ # # # @ * * % * # % # # @ @ # @ # * # * @ @ % % @ % @ @ @ % # @ # % # # @ @ @ # % # # @ # * @ @ * % @ @ # # % % @ # # @ @ @ * @ % # @ % @ % # @ # # # @ * @ % % * # # @ # % # * # # # @ @ @ % # * * % @ @ * # @ @ # % @ @ "; white-space: pre; top: auto; bottom: 100%; margin-bottom: 6px; height: auto; font: 700 13px/15px var(--mono); letter-spacing: .1em; text-indent: 0; color: transparent; background: linear-gradient(180deg, color-mix(in srgb, var(--c) 18%, transparent), var(--c)); -webkit-background-clip: text; background-clip: text; -webkit-mask-image: none; mask-image: none; animation: none; }
+html[data-zones="3"] #me::after { display: none; }      /* the first section sits under the game strip: nothing may cover its grip */
+html[data-zones="2"] #me { margin-top: 0; }
+
+/* ---- 4 终端轨道 ---- */
+html[data-zones="4"] .zone { border-top: 0; box-shadow: none; background: linear-gradient(90deg, color-mix(in srgb, var(--c) 14%, var(--bg)) 0, color-mix(in srgb, var(--c) 5%, var(--bg)) 38%, var(--bg) 100%); }
+html[data-zones="4"] .zone::after { content: ""; top: 0; bottom: 0; left: 0; right: auto; width: 8px; height: auto; background: var(--c); box-shadow: 0 0 26px color-mix(in srgb, var(--c) 70%, transparent); -webkit-mask-image: none; mask-image: none; animation: none; }
+html[data-zones="4"] .zone::before { content: "┌── " attr(data-zone) " ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────"; top: 0; left: 8px; right: 0; padding: 12px 0 0 14px; border-radius: 0; background: none; color: var(--c); font: 700 12.5px/1 var(--mono); letter-spacing: .06em; overflow: hidden; animation: none; }
+
+/* ---- 5 大字 ---- */
+html[data-zones="5"]:not([data-bigv]) .zone { padding-top: 216px; }
+html[data-zones="5"] .zone { overflow: clip; background: linear-gradient(180deg, color-mix(in srgb, var(--c) 11%, var(--bg)) 0, color-mix(in srgb, var(--c) 4%, var(--bg)) 420px, color-mix(in srgb, var(--c) 3%, var(--bg)) 100%); }
+/* the name is shown once here, so the tab above it carries only the number */
+html[data-zones="5"] .zone::before { content: attr(data-n); }
+html[data-zones="5"] .zone::after { content: var(--art, attr(data-big)); white-space: pre; top: 40px; left: max(18px, calc(50% - var(--wrap, 1180px) / 2 + 18px)); right: auto; height: auto; overflow: visible; font: 700 7.5px/7.5px var(--mono); letter-spacing: 0; text-indent: 0; color: color-mix(in srgb, var(--c) 40%, transparent); -webkit-mask-image: none; mask-image: none; animation: zone-big 320s linear infinite alternate; }
+@keyframes zone-big { from { translate: 0 0; } to { translate: -4% 0; } }
+/* tied to the scroll where the browser can: the banner creeps a little as the section passes */
+@supports (animation-timeline: view()) { html[data-zones="5"] .zone::after { animation: zone-big linear both; animation-timeline: view(); animation-range: entry 0% exit 100%; } }
+@media (max-width: 640px) { html[data-zones="5"] .zone::after { font-size: 4.5px; line-height: 4.5px; top: 44px; } html[data-zones="5"]:not([data-bigv]) .zone { padding-top: 150px; } }
+@media (prefers-reduced-motion: reduce) { html[data-zones="5"] .zone::after { animation: none; } }
+
+/* ---- 5, three lighter takes (zones-lab.js sets <html data-bigv="a|b|c">). The first version spends 216px
+   on a banner that repeats the heading under it; each of these says the name once and costs little or no height.
+     a 字符标题   the banner IS the heading: the real <h2> stays for screen readers, its characters are what you see
+     b 裁切条     only a thin slice through the middle of the letters, running the full width: texture, not a second title
+     c 编号水印   no banner for the name at all: the section's number, huge and dim, behind the top right corner */
+.zart { display: none; margin: 0; font: 700 5px/5px var(--mono); letter-spacing: 0; white-space: pre; color: var(--ink); max-width: 100%; overflow: hidden; }
+html[data-zones="5"][data-bigv="a"] .zone::after { content: none; }
+html[data-zones="5"][data-bigv="a"] .zart { display: block; }
+html[data-zones="5"][data-bigv="a"] .zone h2:has(+ .zart) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+html[data-zones="5"][data-bigv="a"] .zone .head { align-items: center; }
+@media (max-width: 640px) { html[data-zones="5"][data-bigv="a"] .zart { font-size: 2.1px; line-height: 2.1px; } }
+
+html[data-zones="5"][data-bigv="b"] .zone { padding-top: 104px; }
+html[data-zones="5"][data-bigv="b"] .zone::after { content: var(--art-slit, ""); top: 10px; left: 0; font-size: 8px; line-height: 8px; color: color-mix(in srgb, var(--c) 52%, transparent); -webkit-mask-image: linear-gradient(90deg, #000 0, #000 45%, transparent 96%); mask-image: linear-gradient(90deg, #000 0, #000 45%, transparent 96%); }
+html[data-zones="5"][data-bigv="b"] .zone::before { top: 19px; border-radius: 7px; box-shadow: 0 0 0 6px var(--bg); }
+@media (max-width: 640px) { html[data-zones="5"][data-bigv="b"] .zone { padding-top: 84px; } html[data-zones="5"][data-bigv="b"] .zone::after { font-size: 6px; line-height: 6px; top: 12px; } html[data-zones="5"][data-bigv="b"] .zone::before { top: 15px; } }
+
+html[data-zones="5"][data-bigv="c"] .zone::before { display: none; }
+html[data-zones="5"][data-bigv="c"] .zone::after { content: var(--art-n, attr(data-n)); top: 14px; left: auto; right: max(18px, calc(50% - var(--wrap, 1180px) / 2 + 18px)); font-size: 11px; line-height: 11px; color: color-mix(in srgb, var(--c) 26%, transparent); animation: none; translate: none; }
+@media (max-width: 640px) { html[data-zones="5"][data-bigv="c"] .zone::after { font-size: 6px; line-height: 6px; top: 12px; right: 12px; } }
+/* ---- 9 色块 + 字符标题: the boundary is the colour itself. Each section is one block tinted clearly with its own
+   colour, so two neighbours meet on a hard edge; there is no tab and no banner. The heading is drawn in characters
+   (the .zart that zones-lab.js makes), the name appears once, and no height is added. The top bar takes the colour of
+   the section under it (--c-active already follows the section in view). ---- */
+html[data-zones="9"] .zone { border-top: 2px solid var(--c); box-shadow: none; background: linear-gradient(180deg, color-mix(in srgb, var(--c) 24%, var(--bg)) 0, color-mix(in srgb, var(--c) 17%, var(--bg)) 100%); }
+html[data-zones="9"] .zone::before { display: none; }
+html[data-zones="9"] .zart { display: block; }
+html[data-zones="9"] .zone h2:has(+ .zart) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+html[data-zones="9"] .zone .head { align-items: center; }
+@media (max-width: 640px) { html[data-zones="9"] .zart { font-size: 2.1px; line-height: 2.1px; } }
+/* ---- 0 无分区: the pages as they were before any of this: no tint, no tab, no strip; only the thin line the home page always had ---- */
+html[data-zones="0"] .zone { border-top: 0; box-shadow: none; background: none; }
+html[data-zones="0"] .block.zone { border-top: 1px solid var(--line); }
+html[data-zones="0"] .zone::before, html[data-zones="0"] .zone::after { display: none; }
+/* ---- 10 仅浅色调: nothing but a light wash of the section's own colour; neighbours differ in hue, so they meet on a soft edge ---- */
+/* --zd is how deep the wash is; the top bar uses the same number, so bar and section are one colour */
+html[data-zones="10"] { --zd: 24%; }
+html[data-zones="10"] .zone { border-top: 0; box-shadow: none;
+  /* one continuous wash down the page: each section starts halfway between its neighbour's colour and its own, settles into its own,
+     and leaves halfway towards the next (--cp and --cn, the neighbours' colours, come from zones-lab.js) */
+  --t: color-mix(in srgb, var(--c) var(--zd), var(--bg));
+  background: linear-gradient(180deg, color-mix(in srgb, color-mix(in srgb, var(--cp, var(--bg)) 50%, var(--c)) var(--zd), var(--bg)) 0, var(--t) min(360px, 38%), var(--t) max(calc(100% - 360px), 62%), color-mix(in srgb, color-mix(in srgb, var(--cn, var(--bg)) 50%, var(--c)) var(--zd), var(--bg)) 100%); }
+html[data-zones="10"] .topbar .nav.zoned { background: color-mix(in srgb, var(--zc) var(--zd), var(--bg)); }
+html[data-zones="10"] .zone::before, html[data-zones="10"] .zone::after { display: none; }
+/* ---- the top bar as the section marker (styles 9 and 10): zones-lab.js puts .zoned on the bar and gives it --zc, the colour of
+   the section under it, and writes that section's number and name into .nav-zone ---- */
+.nav-zone { display: none; margin-left: 14px; padding: 5px 10px; border-radius: 4px; font: 800 11.5px/1 var(--mono); letter-spacing: .1em; white-space: nowrap; color: var(--bg); background: var(--zc, var(--c-active)); transition: background .5s; }
+:is(html[data-zones="9"], html[data-zones="10"]) .nav.zoned .nav-zone { display: inline-block; }
+:is(html[data-zones="9"], html[data-zones="10"]) .nav.zoned { background: color-mix(in srgb, var(--zc) 24%, rgba(16, 20, 27, .95)); border-bottom: 1px solid transparent; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); transition: background .5s, border-color .5s; }
+@media (max-width: 760px) { .nav-zone { margin-left: 8px; padding: 5px 7px; } .nav-zone span { display: none; } }
+.zl .zl-sub { display: none; flex-basis: 100%; margin: 4px 0 0; }
+.zl .zl-sub.on { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+
+/* ---- zones lab, second set: boundaries built from characters ----
+     6 字符底纹   no tint at all: the section's colour comes from a field of one character (a different one per
+                  section: · / + = * :) drawn in its colour, dense at the top and thinning downward; the top is a
+                  rule of = signs carrying the name. (zones-lab.js draws the character tile for each section.)
+     7 色块字符   the shading blocks ░ ▒ ▓ █ stacked in rows above the section, lightest first, so the colour
+                  builds up the way it does in ANSI art until it is a solid row
+     8 双线框     every section is a box drawn with a double line, with gaps between boxes; its name sits in the
+                  top edge between ╡ ╞ and an end mark in the bottom edge */
+html[data-zones="6"] .zone { border-top: 0; box-shadow: none; background: var(--bg); }
+html[data-zones="6"] .zone::after { content: ""; top: 0; bottom: 0; left: 0; right: 0; height: auto; background: var(--tile, none) 0 0 / 18px 18px; -webkit-mask-image: linear-gradient(180deg, #000 0, rgba(0, 0, 0, .5) 220px, rgba(0, 0, 0, .16) 620px, rgba(0, 0, 0, .1) 100%); mask-image: linear-gradient(180deg, #000 0, rgba(0, 0, 0, .5) 220px, rgba(0, 0, 0, .16) 620px, rgba(0, 0, 0, .1) 100%); animation: none; }
+html[data-zones="6"] .zone::before { content: "== " attr(data-zone) " ================================================================================================================================================================================================================================================================================================================================"; top: 0; left: 0; right: 0; padding: 9px 0 9px max(24px, calc(50% - var(--wrap, 1180px) / 2 + 24px)); border-radius: 0; background: var(--bg); color: var(--c); font: 800 13px/1 var(--mono); letter-spacing: .1em; overflow: hidden; animation: none; }
+html[data-zones="6"] .zone { padding-top: 128px; }
+
+html[data-zones="7"] .zone { border-top: 0; box-shadow: none; background: color-mix(in srgb, var(--c) 9%, var(--bg)); }
+html[data-zones="7"] .zone::before { top: 0; border-radius: 0; background: none; color: var(--c); padding: 10px 0 0; animation: none; content: "[ " attr(data-zone) " ]"; font-size: 12.5px; }
+html[data-zones="7"] .zone::after { content: "░░░░ ░  ░ ░   ░░░  ░░   ░░ ░░     ░░     ░      ░ ░   ░ ░      ░ ░ ░░ ░░    ░  ░  ░░░   ░ ░           ░      ░░   ░ ░ ░░     ░░ ░  ░ ░     ░   ░  ░ ░ ░░     ░   ░ ░   ░   ░░ ░        ░     ░        ░░ ░ ░  ░     ░  ░ ░░  ░ ░      ░   ░ ░    ░░  ░  ░░ ░░    ░ ░░  ░       ░   ░░  ░░ ░ ░     ░ ░ ░ ░  ░   ░░ ░     ░░ ░  ░░  ░  ░ ░   ░░ ░ ░░ ░   ░   ░ ░░░      ░        ░░  ░      ░   ░   ░░     ░░   ░ ░   ░            ░░░" "\A" "▒░ ░░░░░░▒▒ ▒░░░░░░ ░░░░▒  ░ ░░░░░░░ ░ ░░░░░▒░░░░░░▒ ▒░░   ░░░ ░░ ░ ▒ ░░░░░░░ ░░▒▒ ░▒ ░░░ ░░░░░░  ░ ░░░░░░░░░░░░ ░ ░░░▒░░  ▒░░ ▒░░░   ▒░▒░▒░░░░ ▒░▒░░░░░░ ░░ ░ ░░░░░░░░░░░░░░░▒░░▒░░ ░░░▒░░▒░░░░░░░▒▒░▒░ ░░▒░░▒▒░░░░░░ ░░░░ ▒░▒░░░░░ ▒░ ░▒░▒░▒░░░░▒░▒░   ░░░ ▒░░▒░░ ░░░░░░░░▒░░░░ ░▒░░░ ░ ▒░░░░▒░░░░░░   ░░▒░▒▒░░░░░ ▒░░ ▒▒░░ ░▒░░░▒ ░░░ ░░░░░ ░░░░░░  ░░░  ░ ░░▒▒▒░░░░▒  ▒░░ ░░▒░░░ ░░░░░░░░░ ░░░░ ░░ ░░░ ▒░░░░░ ░░▒ ░ ░░ ░▒▒▒▒░░░░" "\A" "░▒▒▒▒▓▒▒▒▒▒▒▒▓▒▒▒▒▒▒▒▒▒▒▒▒░▒▒▒▒▓▒▒▒▒▒▒▒▒▒▒▓▓▓▒░▓░▒▒▒▒▓▓▒▒░▒▒▒▒▒░▒░▒▒▒▒▒░▒▒▒▒▒▒▒▒▓▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▓░▒▓▒░▒▒▓▓▒▓▒▒░▓▒▓▒▓▓▒▒▒▒▒░░▒▒▒▒▒▒▒░▒▒▒▒▒░▓▒▒▓▒▓▒▒▒▓░▒▒▒▓▒▒▒░▒░▓░▒▒▒▒▒▒░▓▒▓▒▒▒▒▒▒▓▓▒░▒░▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▓▒░▒▒░▒▒▒▒▒▓▓▒▒▒▒▒▓░▓▒▒▒▒▒▒▒▒▒▒▒░▒▒▒▓▒▒░░▒░░▓░▒▒▒░▒▒▒░▒▒▒▓▒▒▒▒▒▒░▒▒▒▒▒▓▒░▒▒▒▓░▒▒▒▒░▒▒▓▒▒▒▓▓▒▒▒░▒▒▓▒▒▒░░▒▒▓▒▓▒▒▒▒▓▒▓▒▒▒▒▒▒░▒▒░▒▓▒░▒▒▒▒░▒▓▒▒▒▒▒▒▓░░▒▒▒▒▒▒▒▓▒▒▒▓▒▒▒▒▓▒▒▒▓▒▒▒▒▒▒▒▓▒▒▓▒▒▓▒▒░░▒▓▓▓▒▒▓▓▓▒▒░▒▒▒▒░▒░▒▒▒▒▒▒▓▓░▒▒▒▒▒▓▒" "\A" "█▓▓▓▓▓██▓▒▓▓▒██▓▓▓▓▒▒▓▓▓▓▒▓▓█▓▓█▓▓▓▓▓▒▓▓▓▓▒▓▓▓█▓▒▓█▓▓▒▓▓▓▓█▓▓██▓█▓▓▓█▓▓▓▓▓▓▓▓▓█▓█▓▓▓▓▓▓█▒█▓▓▒▓█▓▓▓▒▓▓██▓▒▓▓█▓█▓▓██▓▓▓█▓▓▓█▓▓▓▓▓▒▓▒▓▓▒▒▓▒▓█▒▓▓█▓▓██▓▓▓▓▓▓▓▓▓▒▓▒▓▒▓▒▓▓▓▓▓▒▓█▓▒▓▓▓▓▓▓▓▓▓▓▓▓▓█▓▓▓▓█▓▓█▓▓▓▓█▓▓▓▓█▓▓▓▒█▓▓▒█▓▒▓▓▓▓▓▓█▓▓▓▓▓▓▓█▒▒▓█▓██▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒█▓▒█▓▓▓▓▓█▓▓▓▓█▓▓▓█▒█▓█▒▓▒█▒████▓▓▓▓▓▒█▒▒▓█▓█▓▓▓█▓▓▓▓▓▓▓▓▓▓▓▓▓█▓▓▓▓▓▓█▓▓▓▓▓▓▓▒▓▒▓█▓██▓█▓▓█▒▒▓▓▓▓█▓▓█▓▓▓▓▓▓█▓█▓▓▓▓▒█▓▓▒█▒▓▓█▒▓▓▓▓▓▓▓██▓▓▓▓▓▓▓▓█▓▓▓▓▓█▓▓▓▓▒▓▓▒▒█▓█▓▒▒▒▓▓▓" "\A" "████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████"; white-space: pre; top: auto; bottom: 100%; height: auto; font: 400 14px/14px var(--mono); letter-spacing: 0; text-indent: 0; color: var(--c); -webkit-mask-image: none; mask-image: none; animation: none; }
+html[data-zones="7"] #me::after { content: "████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████"; }      /* under the game strip: only the solid row */
+
+html[data-zones="8"] .zone { margin: 30px max(10px, calc(50% - var(--wrap, 1180px) / 2 - 36px)) 0; border: 4px double var(--c); box-shadow: none; background: color-mix(in srgb, var(--c) 5%, var(--bg)); }
+html[data-zones="8"] .zone::before { content: "╡ " attr(data-zone) " ╞"; top: -12px; left: 26px; padding: 4px 8px; border-radius: 0; background: var(--bg); color: var(--c); font: 800 13px/1 var(--mono); animation: none; }
+html[data-zones="8"] .zone::after { content: "[ EOF " attr(data-n) " ]"; top: auto; bottom: -11px; left: auto; right: 26px; height: auto; padding: 3px 8px; overflow: visible; background: var(--bg); font: 600 12px/1 var(--mono); letter-spacing: .08em; text-indent: 0; color: color-mix(in srgb, var(--c) 75%, var(--bg)); -webkit-mask-image: none; mask-image: none; animation: none; }
+html[data-zones="8"] .foot { margin-top: 40px; }

@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>项目案例</title>
+<meta name="claude:search" content="个人主页里单个项目的案例页模板。深色字符星空页头上是项目名、可切换的讲述角度和一句话介绍，下面是角色、时间、团队、工具四格信息和主图，正文是项目文章：一段导语，然后每章讲一个做的时候遇到的问题、当时的判断和怎么改的，配实机截图和结构图；还没写的项目显示待填的模板。左侧有跟随滚动的目录，结尾是上一个和下一个项目。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;800&family=JetBrains+Mono:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;600;700;900&display=swap">
+<link rel="stylesheet" href="components/components.css">
+<link rel="stylesheet" href="components/site.css">
+<style>
+/* project.html — the case page. One file for every project: the project comes from the link
+   (project.html#kestrel, or project.html#kestrel@2 to open it told from direction 2) and the text from
+   components/projects.js. --c is the colour of the direction the story is being told from. */
+.wrap { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+main { --c: var(--c-active); }
+
+/* ---- header ---- */
+.chead { position: relative; padding: 118px 0 44px; overflow: hidden; }
+.chead .stage { position: absolute; inset: 0; overflow: hidden; background: var(--bg); opacity: .55; -webkit-mask-image: linear-gradient(#000 55%, transparent); mask-image: linear-gradient(#000 55%, transparent); }
+.chead .wrap { position: relative; z-index: 2; display: grid; gap: 22px; }
+.crumb { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 2px; margin: 0; font: 500 14px var(--mono); color: var(--faint); }
+.crumb a { color: var(--faint); text-decoration: none; padding: 6px 0; }
+.crumb a:hover, .crumb a:focus-visible { color: var(--c); }
+.crumb b { color: var(--c); font-weight: 600; }
+.ctitle { margin: 0; font: 800 clamp(22px, 6.2vw, 72px)/1.08 var(--wide); letter-spacing: -.01em; overflow-wrap: anywhere; }
+.ctitle.zh { font-family: var(--sans); font-weight: 900; letter-spacing: 0; font-size: clamp(34px, 5.6vw, 72px); }
+.ctitle .ch { display: inline-block; will-change: transform; }
+/* the same project, told from each direction it belongs to */
+.angles { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font: 500 13px var(--mono); color: var(--faint); }
+.angles button { min-height: 38px; padding: 0 12px; border: 1px solid var(--line); border-radius: 4px; background: transparent; color: var(--muted); font: inherit; cursor: pointer; transition: color .2s, border-color .2s, background-color .2s; }
+.angles button::before { content: "[ "; color: var(--faint); } .angles button::after { content: " ]"; color: var(--faint); }
+.angles button:hover { color: var(--ink); border-color: var(--cc); }
+.angles button[aria-pressed="true"] { color: var(--bg); background: var(--cc); border-color: var(--cc); }
+.angles button[aria-pressed="true"]::before, .angles button[aria-pressed="true"]::after { color: var(--bg); }
+.angles .one { color: var(--c); }
+.lede { margin: 0; max-width: 40em; font-size: clamp(17px, 1.6vw, 20px); line-height: 1.8; color: var(--ink); min-height: 3.6em; }
+main .lede.swap { animation: lede .45s var(--ease); }
+@keyframes lede { from { opacity: 0; translate: 0 8px; } }
+.crow { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; }
+.ctags { display: flex; flex-wrap: wrap; gap: 6px 14px; font: 500 13px var(--mono); color: var(--c); }
+.ctags span::before { content: "#"; color: var(--faint); }
+.cbtns { display: flex; flex-wrap: wrap; gap: 10px; margin-left: auto; }
+.cbtn { display: inline-flex; align-items: center; min-height: 42px; padding: 0 16px; border: 1px solid var(--line); border-radius: 6px; background: rgba(11, 14, 19, .8); color: var(--ink); font: 600 14px var(--sans); text-decoration: none; transition: border-color .2s, color .2s, transform .25s var(--ease); }
+.cbtn:first-child { border-color: var(--c); color: var(--c); }
+.cbtn:hover, .cbtn:focus-visible { border-color: var(--c); color: var(--c); transform: translateY(-2px); }
+@media (max-width: 640px) { .cbtns { margin-left: 0; } }
+
+/* ---- facts: role / time / team / tools ---- */
+.facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0; border: 1px solid var(--line); border-radius: 12px; background: rgba(11, 14, 19, .6); }
+.fact { display: grid; gap: 4px; padding: 18px 22px; border-left: 1px dashed var(--line); }
+.fact:first-child { border-left: 0; }
+.fact dt { font: 600 12px var(--mono); color: var(--c); }
+.fact dt::before { content: "[ "; color: var(--faint); } .fact dt::after { content: " ]"; color: var(--faint); }
+.fact dd { margin: 0; font-size: 15px; font-weight: 500; line-height: 1.6; }
+@media (max-width: 760px) { .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); } .fact:nth-child(3) { border-left: 0; } .fact:nth-child(n+3) { border-top: 1px dashed var(--line); } }
+
+/* ---- pictures: the main one and the ones inside chapters ---- */
+.shot { position: relative; margin: 0; }
+.shot-f { position: relative; aspect-ratio: 16 / 9; border: 1px solid var(--line); border-radius: 4px; background: #0b0e13; overflow: hidden; }
+.shot-f img, .shot-f video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.shot-f pre { position: absolute; inset: 0; margin: 0; display: grid; place-items: center; overflow: hidden; font: 600 11px/1.2 var(--mono); color: color-mix(in srgb, var(--c) 70%, var(--bg)); white-space: pre; transition: color .4s; }
+.shot-f .ph { position: absolute; left: 50%; top: 50%; translate: -50% -50%; padding: 6px 12px; border: 1px dashed var(--line); border-radius: 4px; background: rgba(16, 20, 27, .88); font: 500 13px var(--mono); color: var(--muted); white-space: nowrap; }
+.shot::before, .shot::after { position: absolute; z-index: 1; font: 700 18px/1 var(--mono); color: var(--c); pointer-events: none; }
+.shot::before { content: "┌"; top: -10px; left: -8px; } .shot::after { content: "┘"; bottom: 22px; right: -8px; }
+.shot figcaption { height: 32px; padding-top: 8px; font: 500 13px var(--mono); color: var(--faint); }
+.shot.small .shot-f { aspect-ratio: 16 / 8; }
+.main-shot { padding: 34px 0 0; }
+
+/* ---- body: a list of chapters on the left, the chapters on the right ---- */
+.cbody { display: grid; grid-template-columns: 200px minmax(0, 760px); justify-content: space-between; gap: 48px; padding: 96px 0 40px; }
+.toc { position: sticky; top: 92px; align-self: start; display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; font: 500 14px var(--sans); }
+.toc::before { content: "~/目录"; margin-bottom: 10px; font: 500 13px var(--mono); color: var(--faint); }
+.toc button { display: grid; grid-template-columns: 30px minmax(0, 1fr); width: 100%; min-height: 38px; align-items: center; padding: 0 0 0 12px; border: 0; border-left: 2px solid var(--line); background: none; color: var(--muted); font: inherit; text-align: left; cursor: pointer; transition: color .2s, border-color .3s; }
+.toc button i { font: 600 12px var(--mono); font-style: normal; color: var(--faint); transition: color .2s; }
+.toc button:hover { color: var(--ink); }
+.toc button[aria-current="true"] { color: var(--ink); border-left-color: var(--c); }
+.toc button[aria-current="true"] i { color: var(--c); }
+@media (max-width: 900px) { .cbody { grid-template-columns: minmax(0, 1fr); padding-top: 64px; } .toc { display: none; } }
+.cchap { padding: 0 0 88px; scroll-margin-top: 84px; }
+.chap-h { display: flex; align-items: baseline; gap: 18px; margin: 0 0 30px; }
+.chap-h b { font: 800 clamp(40px, 5vw, 64px)/1 var(--wide); color: var(--c); }
+.chap-h h2 { margin: 0; font-size: clamp(28px, 3.6vw, 44px); line-height: 1.2; }
+.chap-h i { flex: 1; align-self: center; height: 0; border-top: 1px dashed var(--line); }
+.cchap p { margin: 0 0 16px; color: var(--body); font-size: 16.5px; line-height: 1.9; }
+.cchap .shot { margin-top: 30px; }
+/* what I did */
+.pts { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; border-top: 1px dashed var(--line); }
+.pts li { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 2px 0; padding: 18px 0; border-bottom: 1px dashed var(--line); }
+.pts li::before { content: ">"; grid-row: 1 / 3; font: 700 15px/1.8 var(--mono); color: var(--c); }
+.pts strong { font-size: 17px; font-weight: 700; }
+.pts span { color: var(--body); }
+/* decisions: the problem, what I picked, why */
+.decs { display: grid; gap: 16px; }
+.dec { display: grid; gap: 10px; margin: 0; padding: 20px 22px; border: 1px solid var(--line); border-radius: 4px; background: #0b0e13; transition: border-color .25s; }
+.dec:hover { border-color: var(--c); }
+.dec div { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 12px; align-items: baseline; }
+.dec dt { font: 600 12px var(--mono); color: var(--faint); }
+.dec dd { margin: 0; color: var(--body); line-height: 1.75; }
+.dec .pick dt { color: var(--c); }
+.dec .pick dd { color: var(--ink); font-weight: 600; font-size: 17px; }
+/* iteration log */
+.vlog { position: relative; display: grid; gap: 0; margin: 0; padding: 0; list-style: none; }
+.vlog::before { content: ""; position: absolute; left: 35px; top: 14px; bottom: 14px; border-left: 1px dashed var(--line); }
+.vlog li { position: relative; display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 18px; align-items: baseline; padding: 12px 0; }
+.vlog b { position: relative; justify-self: center; min-width: 46px; padding: 2px 8px; border: 1px solid var(--line); border-radius: 4px; background: var(--bg); font: 600 12.5px/1.7 var(--mono); color: var(--muted); text-align: center; }
+.vlog li:last-child b { border-color: var(--c); color: var(--c); }
+.vlog span { color: var(--body); }
+/* result */
+.rnums { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0 0 30px; border: 1px solid var(--line); border-radius: 12px; }
+.rnum { display: grid; gap: 4px; padding: 20px 22px; border-left: 1px dashed var(--line); }
+.rnum:first-child { border-left: 0; }
+.rnum b { font: 800 clamp(28px, 3.2vw, 40px)/1.2 var(--wide); color: var(--c); }
+.rnum span { color: var(--faint); font-size: 14px; }
+@media (max-width: 560px) { .rnums { grid-template-columns: minmax(0, 1fr); } .rnum { border-left: 0; } .rnum + .rnum { border-top: 1px dashed var(--line); } }
+
+/* ---- the way out: previous / next project ---- */
+.pager { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; padding: 24px 0 130px; }
+.pg { display: grid; gap: 6px; padding: 22px 24px; border: 1px solid var(--line); border-radius: 4px; background: #0b0e13; color: var(--ink); text-decoration: none; transition: border-color .25s, transform .3s var(--ease); }
+.pg:hover, .pg:focus-visible { border-color: var(--c); transform: translateY(-3px); }
+.pg small { font: 500 13px var(--mono); color: var(--faint); }
+.pg kbd { margin: 0 4px; padding: 1px 6px; border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 4px; font: 600 11px/1.5 var(--mono); }
+@media (hover: none) { .pg kbd { display: none; } }
+button.cbtn { cursor: pointer; }
+.pg strong { font-size: 20px; font-weight: 700; line-height: 1.35; }
+.pg.next { text-align: right; }
+.pg-all { grid-column: 1 / -1; justify-self: center; padding: 10px 6px; font: 500 14px var(--mono); color: var(--c); text-decoration: none; }
+.pg-all:hover { text-decoration: underline; text-underline-offset: 4px; }
+@media (max-width: 560px) { .pager { grid-template-columns: minmax(0, 1fr); } .pg.next { text-align: left; } }
+
+/* ---- written cases (components/cases.js): intro, one problem per chapter, pictures at their own shape ---- */
+.shot.nat .shot-f { aspect-ratio: auto; }
+.shot.nat .shot-f img { height: auto; }
+.shot.nat figcaption { height: auto; padding-bottom: 4px; line-height: 1.6; }
+.shot.nat::after { display: none; }
+.cintro { padding: 0 0 80px; }
+.cintro p { margin: 0 0 18px; font-size: clamp(17px, 1.5vw, 19px); line-height: 1.9; color: var(--ink); }
+.chap-k { margin: 0 0 12px; font: 500 13px var(--mono); color: var(--faint); }
+.chap-k::before { content: "// "; color: var(--c); }
+.cchap .chap-h b { flex: none; }
+.cchap .chap-h h2 { min-width: 0; }
+.cchap.part .chap-h { margin-bottom: 24px; }
+.cchap.part .chap-h b { font-size: clamp(30px, 3.6vw, 46px); }
+.cchap.part .chap-h h2 { font-size: clamp(22px, 2.6vw, 32px); }
+.cchap p strong { color: var(--ink); font-weight: 700; }
+.cchap a, .cintro a { color: var(--c); text-underline-offset: 3px; }
+.cchap p.open { margin: 22px 0; padding: 14px 18px; border-left: 2px solid var(--c); border-radius: 0 4px 4px 0; background: color-mix(in srgb, var(--c) 8%, transparent); color: var(--ink); }
+.cchap p.note { font-size: 14px; color: var(--faint); }
+.alist { display: grid; gap: 10px; margin: 0 0 20px; padding: 0; list-style: none; counter-reset: n; }
+.alist li { position: relative; padding-left: 28px; color: var(--body); font-size: 16.5px; line-height: 1.85; }
+.alist li::before { content: ">"; position: absolute; left: 4px; font: 700 15px/1.85 var(--mono); color: var(--c); }
+ol.alist li::before { counter-increment: n; content: counter(n) "."; }
+.afig { margin: 30px 0 36px; }
+.afig img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 4px; background: #0b0e13; }
+.afig.svg { padding: 12px 10px 4px; border: 1px solid var(--line); border-radius: 4px; background: #0b0e13; overflow-x: auto; }
+.afig .fig-svg { display: block; width: 100%; min-width: 560px; height: auto; }
+.afig figcaption { margin-top: 10px; font: 500 13px/1.7 var(--mono); color: var(--faint); }
+.afig.svg figcaption { margin: 4px 6px 8px; }
+.afig figcaption::before { content: "↑ "; color: var(--c); }
+.atable { margin: 0 0 24px; overflow-x: auto; border: 1px solid var(--line); border-radius: 4px; }
+.atable table { width: 100%; border-collapse: collapse; font-size: 15px; }
+.atable th, .atable td { padding: 12px 16px; text-align: left; vertical-align: top; border-bottom: 1px dashed var(--line); line-height: 1.7; }
+.atable th { font: 600 13px var(--mono); color: var(--c); background: #0b0e13; }
+.atable td { color: var(--body); }
+.atable tr:last-child td { border-bottom: 0; }
+.todo { padding: 0 5px; border: 1px dashed #e0a44a; border-radius: 3px; color: #e0a44a; font-size: .92em; }
+.toc .toc-g { margin: 14px 0 4px; padding-left: 14px; font: 500 12px var(--mono); color: var(--faint); }
+</style>
+</head>
+<body>
+<div class="topbar" data-component="topbar"><div class="stage"></div></div>
+<main id="top">
+  <header class="chead" data-component="chead-stars">
+    <div class="stage"></div>
+    <div class="wrap" data-case-head></div>
+  </header>
+  <div class="wrap" data-case-body></div>
+
+  <section class="foot" aria-label="关于与导航">
+    <div class="foot-in" data-reveal-children>
+      <div><h3>关于我</h3><p>[一句话介绍你自己，和你想做的事]</p><a class="foot-more" href="index.html#me">了解更多 →</a></div>
+      <ul><li><a href="index.html">首页</a></li><li><a href="portfolio.html">作品集</a></li><li><a href="portfolio.html#library">项目库</a></li></ul>
+      <div class="soc" data-soc></div>
+    </div>
+  </section>
+
+  <footer class="tide" id="contact" data-component="footer-stars" aria-label="页脚与联系方式">
+    <div class="stage"></div>
+    <div class="tide-name">YOUR NAME</div>
+    <button class="tide-cta" type="button" data-copy="[邮箱]">复制邮箱 →</button>
+    <div class="tide-meta"><span>© 2026 YOUR NAME</span><span>[邮箱]</span><a href="#">GitHub</a><a href="#top" data-top>回到顶部 ↑</a></div>
+  </footer>
+</main>
+
+<script src="components/core.js"></script>
+<script src="components/scene-stars.js"></script>
+<script src="components/hero-parts.js"></script>
+<script src="components/sections.js"></script>
+<script src="components/icons.js"></script>
+<script src="components/projects.js"></script>
+<script src="components/figures.js"></script>
+<script src="components/cases.js"></script>
+<script src="components/site.js"></script>
+<script src="components/motion.js"></script>
+<script src="components/fx.js"></script>
+<script src="components/ux.js"></script>
+<script src="components/ascii.js"></script>
+<script>
+{
+  const DIRS = HC.DIRS, PROJECTS = HC.PROJECTS;
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+  const two = (n) => String(n).padStart(2, "0");
+  // which project, told from which direction: #kestrel or #kestrel@2
+  const read = () => {
+    const [id, d] = decodeURIComponent(location.hash.slice(1)).split("@");
+    const p = PROJECTS.find((x) => x.id === id);
+    return p ? { p, d: p.in[d] ? String(d) : (Object.keys(p.in)[0] || "") } : null;
+  };
+  let cur = read() || { p: PROJECTS[0], d: Object.keys(PROJECTS[0].in)[0] || "" };
+
+  HC.ME.links = [["首页", "index.html"], ["作品集", "portfolio.html"], ["项目库", "portfolio.html#library"], ["本项目", "#case"]];
+  HC.define("footer-stars", (host) => HC.get("scene-stars")(host));
+  HC.define("chead-stars", (host) => HC.get("scene-stars")(host));
+  HC.mountAll();
+  HC.fillSocials();
+
+  const head = document.querySelector("[data-case-head]"), body = document.querySelector("[data-case-body]"), main = document.querySelector("main");
+  const isVideo = (src) => /\.(mp4|webm)$/i.test(src);
+  const shot = (m, seed, small, nat) => !m ? "" : `<figure class="shot${small ? " small" : ""}${nat ? " nat" : ""}" data-reveal="scale"><div class="shot-f">${
+    m.src ? (isVideo(m.src) ? `<video src="${esc(m.src)}" controls muted playsinline preload="metadata"></video>` : `<img src="${esc(m.src)}" alt="${esc(m.cap || "")}" loading="lazy">`)
+          : `<pre aria-hidden="true" data-seed="${esc(seed)}"></pre><span class="ph">放图位置 · 16:9</span>`}</div><figcaption>${esc(m.cap || "")}</figcaption></figure>`;
+
+  // ---- written cases: a small markdown reader for components/cases.js ----
+  const inline = (s) => esc(s)
+    .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (m, t, u) => `<a href="${u}"${/^https?:/.test(u) ? ' target="_blank" rel="noopener"' : ""}>${t}</a>`)
+    .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+    .replace(/(^|[^*])\*([^*]+)\*(?!\*)/g, "$1<em>$2</em>")
+    .replace(/\[(待补|待确认)([^\]]*)\]/g, '<span class="todo">[$1$2]</span>');
+  const BLOCK = /^(@fig:|!\[|- |\d+\. |\|)/;
+  function blocks(lines) {
+    const out = []; let i = 0, m;
+    while (i < lines.length) {
+      const l = lines[i];
+      if (!l.trim()) { i++; continue; }
+      if ((m = l.match(/^@fig:(\S+)\s*(.*)$/))) {
+        const svg = (HC.FIGS || {})[m[1]];
+        if (svg) out.push(`<figure class="afig svg" data-reveal>${svg}${m[2] ? `<figcaption>${inline(m[2])}</figcaption>` : ""}</figure>`);
+        i++; continue;
+      }
+      if ((m = l.match(/^!\[([^\]]*)\]\(([^)]+)\)\s*$/))) {
+        out.push(`<figure class="afig" data-reveal><img src="${esc(m[2])}" alt="${esc(m[1])}" loading="lazy"><figcaption>${inline(m[1])}</figcaption></figure>`);
+        i++; continue;
+      }
+      if (/^(- |\d+\. )/.test(l)) {
+        const ol = /^\d/.test(l), re = ol ? /^\d+\. / : /^- /, items = [];
+        while (i < lines.length && re.test(lines[i])) items.push(lines[i++].replace(re, ""));
+        const tag = ol ? "ol" : "ul";
+        out.push(`<${tag} class="alist" data-reveal-children="left" data-reveal-step="60">${items.map((t) => `<li>${inline(t)}</li>`).join("")}</${tag}>`);
+        continue;
+      }
+      if (/^\|/.test(l)) {
+        const rows = [];
+        while (i < lines.length && /^\|/.test(lines[i])) rows.push(lines[i++]);
+        const cells = (r) => r.trim().replace(/^\||\|$/g, "").split("|").map((c) => c.trim());
+        const body = rows.filter((r) => !/^\|[\s:|-]+\|\s*$/.test(r));
+        out.push(`<div class="atable" data-reveal><table><thead><tr>${cells(body[0]).map((c) => `<th>${inline(c)}</th>`).join("")}</tr></thead><tbody>${
+          body.slice(1).map((r) => `<tr>${cells(r).map((c) => `<td>${inline(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`);
+        continue;
+      }
+      const para = [];
+      while (i < lines.length && lines[i].trim() && !(para.length && BLOCK.test(lines[i]))) para.push(lines[i++]);
+      const t = para.join("");
+      const cls = /^还没解决/.test(t) ? ' class="open"' : /^\*[^*].*\*$/.test(t) ? ' class="note"' : "";
+      out.push(`<p${cls} data-reveal>${inline(t)}</p>`);
+    }
+    return out.join("");
+  }
+  // a case's article → intro + chapters: each "##" is a chapter; a "##" holding "###" parts gives one chapter per part
+  function caseDetail(c) {
+    const intro = [], groups = []; let g = null, part = null;
+    for (const l of c.md.split("\n")) {
+      if (/^## /.test(l)) { g = { title: l.slice(3).trim(), lines: [], parts: [] }; groups.push(g); part = null; }
+      else if (/^### /.test(l) && g) { part = { title: l.slice(4).trim(), lines: [] }; g.parts.push(part); }
+      else (part ? part.lines : g ? g.lines : intro).push(l);
+    }
+    const sections = [];
+    for (const gr of groups) {
+      const own = gr.lines.some((l) => l.trim());
+      if (own || !gr.parts.length) sections.push({ type: "md", title: gr.title, html: blocks(gr.lines) });
+      gr.parts.forEach((pt, k) => sections.push({ type: "md", title: pt.title, part: true, group: !own && k === 0 ? gr.title : "",
+        kick: `${gr.title} · ${k + 1}/${gr.parts.length}`, html: blocks(pt.lines) }));
+    }
+    return { facts: c.facts, links: c.links || [], media: c.media || null, intro: blocks(intro), sections };
+  }
+
+  // one renderer per kind of chapter
+  const CHAPTER = {
+    md: (s) => s.html,
+    text: (s) => s.body.map((t) => `<p data-reveal>${esc(t)}</p>`).join(""),
+    points: (s) => `<ul class="pts" data-reveal-children="left" data-reveal-step="80">${s.points.map(([a, b]) => `<li><strong>${esc(a)}</strong><span>${esc(b)}</span></li>`).join("")}</ul>`,
+    decisions: (s) => `<div class="decs" data-reveal-children data-reveal-step="90">${s.items.map((x) => `<dl class="dec"><div><dt>问题</dt><dd>${esc(x.q)}</dd></div><div class="pick"><dt>选择</dt><dd>${esc(x.pick)}</dd></div><div><dt>原因</dt><dd>${esc(x.why)}</dd></div></dl>`).join("")}</div>`,
+    log: (s) => `<ol class="vlog" data-reveal-children="left" data-reveal-step="80">${s.rows.map(([v, t]) => `<li><b>${esc(v)}</b><span>${esc(t)}</span></li>`).join("")}</ol>`,
+    result: (s) => `<div class="rnums" data-reveal-children data-reveal-step="90">${(s.nums || []).map(([n, l]) => `<div class="rnum"><b>${esc(n)}</b><span>${esc(l)}</span></div>`).join("")}</div>${(s.body || []).map((t) => `<p data-reveal>${esc(t)}</p>`).join("")}`,
+  };
+
+  function paintAngle(animate) {
+    const { p, d } = cur;
+    const col = d ? HC.chColor(Number(d)) : HC.pal.active;
+    main.style.setProperty("--c", col);
+    document.documentElement.style.setProperty("--c-active", col);
+    head.querySelectorAll(".angles button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.d === d)));
+    const lede = head.querySelector(".lede");
+    lede.textContent = (d && p.in[d]) || "[一句话：这个项目是什么，最值得看的是哪一点。]";
+    if (animate) { lede.classList.remove("swap"); void lede.offsetWidth; lede.classList.add("swap"); }
+  }
+
+  function render() {
+    const { p } = cur, c = HC.CASES && HC.CASES[p.id], det = c ? caseDetail(c) : HC.projectDetail(p), dirs = Object.keys(p.in);
+    const i = PROJECTS.indexOf(p), prev = PROJECTS[(i - 1 + PROJECTS.length) % PROJECTS.length], next = PROJECTS[(i + 1) % PROJECTS.length];
+    document.title = p.name + " · 项目案例";
+    HC.seen.add(p.id);
+    const navLink = document.querySelector('.nav nav a:nth-child(4)');
+    if (navLink) navLink.textContent = p.name.length > 8 ? "本项目" : p.name;
+
+    head.innerHTML = `
+      <p class="crumb" data-reveal="fade" data-reveal-once><a href="portfolio.html">~/portfolio</a><span>/</span><b>${esc(p.id)}</b></p>
+      <h1 class="ctitle${/[\u4e00-\u9fff]/.test(p.name) ? " zh" : ""}" data-reveal data-reveal-once data-reveal-delay="60">${esc(p.name)}</h1>
+      <div class="angles" data-reveal data-reveal-once data-reveal-delay="140" ${dirs.length > 1 ? 'role="group" aria-label="从哪个方向讲"' : ""}>${
+        dirs.length > 1 ? `<span>从这个方向讲：</span>` + dirs.map((d) => `<button type="button" data-d="${d}" aria-pressed="false" style="--cc: var(--ch${d})">${esc(DIRS[d - 1])}</button>`).join("")
+        : dirs.length ? `<span>属于</span><a class="one" href="portfolio.html#dir-${dirs[0]}">${two(dirs[0])} ${esc(DIRS[dirs[0] - 1])}</a>` : `<span>项目库</span>`}</div>
+      <p class="lede" data-reveal data-reveal-once data-reveal-delay="220"></p>
+      <div class="crow" data-reveal data-reveal-once data-reveal-delay="300">
+        <div class="ctags">${p.tags.map((t) => `<span>${esc(t)}</span>`).join("")}</div>
+        <div class="cbtns">${det.links.map(([l, h]) => `<a class="cbtn" href="${esc(h)}">${esc(l)}</a>`).join("")}<button class="cbtn" type="button" data-copy-link>复制链接</button></div>
+      </div>
+      <dl class="facts" data-reveal-children data-reveal-once data-reveal-step="70">${det.facts.map(([k, v]) => `<div class="fact"><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>`;
+
+    body.innerHTML = `
+      <div class="main-shot">${c ? shot(det.media, p.id + p.name, false, true) : shot(p.cover ? { src: p.cover, cap: det.media.cap } : det.media, p.id + p.name)}</div>
+      <div class="cbody">
+        <ol class="toc" aria-label="本页目录">${det.sections.map((s, k) => `${s.group ? `<li class="toc-g">${esc(s.group)}</li>` : ""}<li><button type="button" data-to="c${k + 1}"><i>${two(k + 1)}</i>${esc(s.title)}</button></li>`).join("")}</ol>
+        <div>${det.intro ? `<div class="cintro">${det.intro}</div>` : ""}${det.sections.map((s, k) => `<section class="cchap${s.part ? " part" : ""}" id="c${k + 1}" aria-labelledby="c${k + 1}-t">
+          ${s.kick ? `<p class="chap-k" data-reveal="fade">${esc(s.kick)}</p>` : ""}<div class="chap-h" data-reveal="fade"><b>${two(k + 1)}</b><h2 id="c${k + 1}-t">${esc(s.title)}</h2><i></i></div>
+          ${CHAPTER[s.type](s)}${shot(s.media, p.id + s.title, true)}</section>`).join("")}</div>
+      </div>
+      <nav class="pager" aria-label="其他项目" data-reveal-children data-reveal-step="90">
+        <a class="pg" href="#${esc(prev.id)}"><small>← 上一个 <kbd>←</kbd></small><strong>${esc(prev.name)}</strong></a>
+        <a class="pg next" href="#${esc(next.id)}"><small><kbd>→</kbd> 下一个 →</small><strong>${esc(next.name)}</strong></a>
+        <a class="pg-all" href="portfolio.html#library">回到项目库（${PROJECTS.length}）</a>
+      </nav>`;
+
+    body.querySelectorAll(".shot-f pre").forEach((pre) => HC.asciiCover(pre, pre.dataset.seed, pre.closest(".small") ? { cols: 96, rows: 20 } : { cols: 150, rows: 36 }));
+    HC.pushText(document.querySelector(".chead"), [head.querySelector(".ctitle")]);
+    HC.pushHeads(".chap-h", body);
+    HC.tilt(".pg, .dec", body);
+    paintAngle(false);
+    HC.motion.scan();
+    spy();
+  }
+
+  // the chapter list follows the scroll; a click on it scrolls there (buttons, so the link in the address bar keeps naming the project)
+  function spy() {
+    let on = null;
+    for (const s of body.querySelectorAll(".cchap")) if (s.getBoundingClientRect().top <= innerHeight * 0.4) on = s.id;
+    body.querySelectorAll(".toc button").forEach((b) => b.setAttribute("aria-current", String(b.dataset.to === on)));
+  }
+  let queued = false;
+  addEventListener("scroll", () => { if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; spy(); }); } }, { passive: true });
+  const smooth = HC.reduce ? "auto" : "smooth";
+  document.addEventListener("click", (e) => {
+    const to = e.target.closest("[data-to]"), ang = e.target.closest(".angles button"), top = e.target.closest("[data-top]");
+    if (to) document.getElementById(to.dataset.to).scrollIntoView({ behavior: smooth });
+    else if (ang) { cur.d = ang.dataset.d; history.replaceState(null, "", "#" + cur.p.id + "@" + cur.d); paintAngle(true); }
+    else if (top) { e.preventDefault(); scrollTo({ top: 0, behavior: smooth }); }
+    const cp = e.target.closest("[data-copy-link]");
+    if (cp) {
+      const done = (ok) => { cp.textContent = ok ? "已复制 ✓" : "复制失败，请手动复制地址栏"; clearTimeout(cp._t); cp._t = setTimeout(() => { cp.textContent = "复制链接"; }, 2000); };
+      navigator.clipboard ? navigator.clipboard.writeText(location.href).then(() => done(true), () => done(false)) : done(false);
+    }
+  });
+  // previous / next stay on this file: swap the project in place, with the browser's own cross-fade where it has one
+  addEventListener("hashchange", () => {
+    const nxt = read(); if (!nxt || nxt.p === cur.p) return;
+    const go = () => { cur = nxt; render(); scrollTo({ top: 0, behavior: "instant" }); };
+    if (document.startViewTransition && !HC.reduce) document.startViewTransition(go); else go();
+  });
+  // ← → on the keyboard turn to the previous / next project
+  addEventListener("keydown", (e) => {
+    if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) || document.documentElement.classList.contains("jump-open")) return;
+    const i = PROJECTS.indexOf(cur.p), n = PROJECTS.length;
+    if (e.key === "ArrowLeft") location.hash = PROJECTS[(i - 1 + n) % n].id;
+    else if (e.key === "ArrowRight") location.hash = PROJECTS[(i + 1) % n].id;
+  });
+  HC.onPalette(() => paintAngle(false));
+
+  HC.motion.start();
+  render();
+  HC.navSpy([["#top", "#case"]]);
+  document.querySelectorAll(".tide-cta").forEach(HC.copyButton);
+  HC.pushText(document.querySelector(".tide"), [document.querySelector(".tide-name")]);
+}
+</script>
+</body>
+</html>

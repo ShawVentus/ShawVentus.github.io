@@ -1,12 +1,32 @@
-<!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>肖文添 · ShawVentus | 游戏设计与 AI 评测</title>
-<meta name="description" content="肖文添的游戏设计作品和 AI 开发实验。汪汪冰壶、Operation Kestrel、山鬼及 AI4Games。">
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>个人主页</title>
+<meta name="claude:search" content="一个研究 AI 原生游戏的人的个人主页视觉稿。深色字符星空，顶部按空格能开一艘字符飞船躲小行星；往下是左对齐的自我介绍和四个数字、展开一张、其余折叠成竖条的经历卡、熟练和有经验两种标记的技能标签、一个能输入命令提问的终端，以及通往作品集四个方向的入口。每次打开配色随机，每个区块一种颜色。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;800&family=JetBrains+Mono:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;600;700;900&display=swap">
+<link rel="stylesheet" href="components/components.css">
+<link rel="stylesheet" href="components/site.css">
+<link rel="stylesheet" href="components/skills-lab.css">
 <style>
-*{box-sizing:border-box} :root{color-scheme:dark;--bg:#10141b;--ink:#f4f6fb;--muted:#c2ccda;--faint:#a5b4c5;--line:#35404d;--sans:system-ui,"PingFang SC",sans-serif;--mono:Menlo,monospace;--ease:ease;--a:#6fe6d2}
-body{background:var(--bg);color:var(--ink);font:16px/1.8 var(--sans);margin:0}a{color:inherit;text-decoration:none}a:hover,a:focus-visible{color:var(--a)}nav,article,footer,.intro,.list{width:min(1100px,90%);margin:auto}nav,footer{display:flex;align-items:center;gap:24px;padding:17px 0;font-size:14px}nav strong,footer span{margin-right:auto;font:700 16px var(--mono)}strong,b,small{color:var(--a)}.intro{display:grid;grid-template-columns:1.1fr 1fr;gap:6%;align-items:center;padding:62px 0}.band{background:linear-gradient(110deg,#172c32,#10141b);border-block:1px solid #283c44}h1,h2,p{margin:0}h1{font-size:clamp(30px,3.4vw,45px);line-height:1.4;letter-spacing:-.04em}p{color:var(--muted);margin-top:12px}small,.list{font:13px/1.7 var(--mono);letter-spacing:.04em}.list{display:flex;flex-wrap:wrap;gap:14px 30px;padding:28px 0;color:var(--a)}article{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:6%;border-top:1px solid var(--line);padding:52px 0}article:target small{background:var(--a);color:var(--bg);padding:4px}img{display:block;width:100%;border-radius:6px}h2{font-size:clamp(25px,3vw,37px);line-height:1.3;margin-top:10px}footer{border-top:1px solid var(--line);padding-block:34px}article p a{text-decoration:underline;text-underline-offset:4px}
-@media(max-width:750px){nav,footer{gap:13px;font-size:13px}nav strong,footer span{font-size:13px}article,.intro{grid-template-columns:1fr;gap:22px;padding:32px 0}.list{gap:10px 16px}.game-start small{letter-spacing:0}.open-in{padding-inline:14px!important}}
-</style></head><body id="top"><nav><strong>✦ ShawVentus</strong><a href="#work">作品</a><a href="#ai4games">AI4Games</a><a href="https://github.com/ShawVentus">GitHub ↗</a></nav><main>  <style>
+:root { --wrap: 1120px; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+.block { --c: var(--ch1); padding: 104px 0 96px; border-top: 1px solid var(--line); }
+.head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px; margin: 0 0 40px; }
+.head h2 { margin: 0; font-size: clamp(30px, 3.4vw, 42px); line-height: 1.2; }
+.head code { font: 500 14px var(--mono); color: var(--c); }
+.head p { flex-basis: 100%; margin: 4px 0 0; color: var(--body); }
+.sample { font: 12px/1.6 var(--mono); color: var(--faint); margin: 20px 0 0; }
+</style>
+</head>
+<body>
+<div class="topbar" data-component="topbar"><div class="stage"></div></div>
+<main id="top">
+
+  <style>
   .opening { position: relative; height: clamp(300px, 42vh, 420px); overflow: hidden; }
   .opening .stage { position: absolute; inset: 0; overflow: hidden; background: var(--bg); opacity: .75; transition: opacity .4s; }
   .opening.playing .stage { opacity: .35; }
@@ -46,24 +66,354 @@ body{background:var(--bg);color:var(--ink);font:16px/1.8 var(--sans);margin:0}a{
   .game-hud .gh-w, .game-hud .gh-s { color: var(--ink); } .game-hud .gh-h { color: #FF8FB3; } .game-hud .gh-x { color: #4FE39A; } .game-hud .gh-b { color: #FF5A5A; } .game-hud .gh-m { color: var(--faint); }
   @media (max-width: 620px) { .game-hud { left: 12px; font-size: 12px; } .game-hud i { margin-right: 9px; } }
   </style>
-  <section class="opening" data-component="scene-stars" aria-label="开屏小游戏">
+  <section class="opening" data-component="opening-stars" aria-label="开屏小游戏">
     <div class="stage"></div>
     <div class="open-in">
       <div class="game-ui">
-        <p class="game-msg">你好，我是肖文添。<br>试试用左右键驾驶飞船。按 P 暂停，Esc 退出。</p>
+        <p class="game-msg">你好，这里是 [你的名字]。<br>这里有一个只用左右键的无尽射击游戏。</p>
         <button class="game-start" type="button"><kbd>空格</kbd><span>起飞<small>← → / 鼠标移动 · 自动开火 · 穿过闸门选择强化</small></span></button>
       </div>
     </div>
     <p class="game-hud" hidden></p>
   </section>
 
+  <style>
+  .me { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 56px; align-items: end; }
+  @media (max-width: 880px) { .me { grid-template-columns: minmax(0, 1fr); gap: 40px; } }
+  .me-name { margin: 0; font: 800 clamp(42px, 6.4vw, 84px)/.98 var(--wide); letter-spacing: -.01em; }
+  .me-tag { margin: 22px 0 0; font-size: clamp(24px, 2.8vw, 36px); font-weight: 700; line-height: 1.3; }
+  .me-tag span { color: var(--c); }
+  .tags-a { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; font: 600 14px var(--mono); }
+  .tags-a span { color: var(--c); }
+  .tags-a span::before { content: "["; color: var(--faint); margin-right: 4px; } .tags-a span::after { content: "]"; color: var(--faint); margin-left: 4px; }
+  .log { list-style: none; margin: 0; padding: 0; display: grid; gap: 18px; font-size: 16px; line-height: 1.75; color: var(--body); }
+  .log li { display: grid; grid-template-columns: 22px minmax(0, 1fr); transition: color .2s, translate .3s var(--ease); }
+  .log li:hover { color: var(--ink); translate: 6px 0; }
+  .log li::before { content: ">"; font: 700 15px/1.75 var(--mono); color: var(--c); }
+  .log b { color: var(--ink); font-weight: 600; }
+  .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 64px; border: 1px solid var(--line); border-radius: 12px; }
+  @media (max-width: 760px) { .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .stat { display: grid; gap: 6px; padding: 22px 24px; border-left: 1px dashed var(--line); }
+  .stat:first-child { border-left: 0; }
+  @media (max-width: 760px) { .stat:nth-child(3) { border-left: 0; } .stat:nth-child(n+3) { border-top: 1px dashed var(--line); } }
+  .stat i { font: 700 13px var(--mono); font-style: normal; color: var(--c); }
+  .stat .num-v { justify-content: flex-start; font-size: clamp(30px, 3.4vw, 42px); line-height: 1.15; }
+  .stat .odo { color: var(--ink); }
+  .stat .txt { font: 700 20px/1.4 var(--sans); color: var(--ink); }
+  .stat span.l { font-size: 14px; color: var(--faint); }
+  </style>
+  <section class="block zone" id="me" data-ch="1" data-zone="01 · ABOUT" aria-labelledby="me-name">
+    <div class="wrap">
+      <div class="me">
+        <div data-reveal-children>
+          <h1 class="me-name" id="me-name">YOUR NAME</h1>
+          <p class="me-tag">用 AI 做游戏，<br>也研究 <span>AI 怎么做游戏</span>。</p>
+          <div class="tags-a"><span>游戏原型</span><span>评测设计</span><span>协作工具</span></div>
+        </div>
+        <ul class="log" data-reveal-children="left">
+          <li><span>[第一段：你从什么时候、为什么开始做游戏]</span></li>
+          <li><span><b>[最有分量的一件事]</b>：[一句话，带一个可验证的结果]</span></li>
+          <li><span>[实习经历一句话：公司、做了什么]</span></li>
+          <li><span>[项目经历一句话：做过什么、结果如何]</span></li>
+          <li><span>[教育背景一句话]</span></li>
+        </ul>
+      </div>
+      <div class="stats" data-reveal-children>
+        <div class="stat"><i>[≡]</i><div class="num-v"><span data-odo data-value="12">12</span></div><span class="l">已完成项目</span></div>
+        <div class="stat"><i>[▶]</i><div class="num-v"><span data-odo data-value="4">4</span></div><span class="l">制作过的游戏</span></div>
+        <div class="stat"><i>[★]</i><div class="num-v"><span data-odo data-value="2">2</span></div><span class="l">荣誉与奖项</span></div>
+        <div class="stat"><i>[∆]</i><span class="txt">[学校]</span><span class="l">教育背景</span></div>
+      </div>
+      <p class="sample">文字和数字都是占位，替换成你自己的</p>
+    </div>
+  </section>
 
-<div class="band"><section class="intro"><div><small>肖文添　/　WENTIAN XIAO</small><h1>用 AI 做游戏，<br>也研究 <b>AI 怎么做游戏。</b></h1></div><div><p>同济大学硕士在读，喜欢历史策略和沙盒游戏。我关心玩家怎样从规则里找到意想不到的选择，也想知道 AI 改完一款游戏后，谁来判断它是否真的变好了。</p></div></section></div>
-<div class="list" id="work"><a href="#fetch-duel">01 汪汪冰壶</a><a href="#kestrel">02 Operation Kestrel</a><a href="#shangui">03 山鬼</a><a href="#ai4games">04 AI4Games</a></div>
-<article id="fetch-duel"><div><small>01 / 玩法设计　·　周赛黑客松第一名</small><h2>汪汪冰壶</h2><p>如果下一球从小狗捡到上一球的位置开始找，你还会抢第一分吗？</p><p>队友提出让自家小狗捡球。我设计了 2–4 人轮流投球的规则，用 Claude Code 在约一小时内做出原型。小狗按绕墙后的最短路选球，最多连捡三球。你可以让对手先得一分，借此把小狗引向自己的两球。团队在 10 支队伍中获得第一。</p></div><a href="images/fetch-duel.jpg"><img src="images/fetch-duel.jpg" alt="汪汪冰壶的俯视场地、障碍和不同颜色的球"></a></article>
-<article id="kestrel"><div><small>02 / 浏览器 FPS　·　AI 迭代实验</small><h2>Operation Kestrel</h2><p>按着前进键顶住墙，角色不动，脚步声却还在响。如果修复后完全静音，单测顶墙这一项也能过。于是我又加了正常前进和沿墙侧移，确认两种移动仍有声音。</p><p>我跟踪了 15 轮 AI 开发，试玩其中四版，另将 12 张截图打乱盲评。画面进步可以从截图比较，移动和声音的配合还得进游戏验收。</p></div><a href="images/kestrel-v16.jpg"><img src="images/kestrel-v16.jpg" alt="Operation Kestrel 集装箱场景的第一人称视角"></a></article>
-<article id="shangui"><div><small>03 / ASCII 动作冒险　·　关卡设计</small><h2>山鬼</h2><p>我把沿途学到的引魂灯和水放进最终战，让玩家在战斗中完成三座祭坛的净化。</p><p>同一份设计稿交给两套 AI 工作流。亲自打通其中一版时，我发现降低难度后，连续普攻就足以击败守卫。格挡与闪避还在，玩家却少了主动使用它们的理由。</p></div><a href="images/shangui-boss.jpg"><img src="images/shangui-boss.jpg" alt="山鬼最终战的两幅场景对照"></a></article>
-<article id="ai4games"><div><small>04 / 评测设计与协作工具</small><h2>AI4Games</h2><p>我把首版表现、自主发现问题、提示后修复和换场景复用分开记录。每次判断都要追溯到具体的版本和试玩反馈。</p></div><div><p>发起 game-rubric-mining，一次分析覆盖 15 个版本和 300 轮对话，从 270 条反馈中提炼出 52 条候选检查项，再用修改前后的版本检验。</p><p>为约 30 人的志愿者社区搭建协作中台，提交并合入 10 个共享技能。会议纪要改动后重新送审，发送中断后只给没收到的人补发。</p></div></article>
-</main><footer><span>肖文添 · ShawVentus</span><a href="https://github.com/ShawVentus">GitHub ↗</a><a href="#top">回到顶部 ↑</a></footer>
-<script src="components/core.js"></script><script src="components/scene-stars.js"></script><script src="components/game.js"></script>
-<script>HC.mountAll(); HC.spaceGame(document.querySelector('.opening'));</script></body></html>
+  <style>
+  .exp { display: grid; gap: 28px; }
+  .xp { position: relative; margin: 0; padding: 30px 28px 26px; border: 1px solid var(--line); border-radius: 4px; background: #0b0e13; transition: border-color .25s; min-width: 0; }
+  .xp:hover { border-color: var(--c); }
+  .xp legend { padding: 0 8px; font: 600 13px var(--mono); color: var(--c); }
+  .xp legend::before { content: "┤ "; color: var(--faint); } .xp legend::after { content: " ├"; color: var(--faint); }
+  .xp-top { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 24px; align-items: baseline; }
+  .xp h3 { margin: 0; font-size: 26px; font-weight: 800; line-height: 1.3; }
+  .xp-org { grid-column: 1; margin: 0; color: var(--faint); font-size: 14px; }
+  .xp time { grid-column: 2; grid-row: 1 / 3; font: 600 14px var(--mono); color: var(--muted); white-space: nowrap; }
+  @media (max-width: 560px) { .xp-top { grid-template-columns: minmax(0, 1fr); } .xp time { grid-column: 1; grid-row: auto; } }
+  .xp ul { list-style: none; margin: 18px 0 0; padding: 18px 0 0; border-top: 1px dashed var(--line); display: grid; gap: 10px; }
+  .xp li { display: grid; grid-template-columns: 22px minmax(0, 1fr); color: var(--body); }
+  .xp li::before { content: "-"; font: 700 15px/1.8 var(--mono); color: var(--c); }
+  .xp-tags { display: flex; flex-wrap: wrap; gap: 8px 14px; margin-top: 16px; font: 500 13px var(--mono); color: var(--c); }
+  .xp-tags span::before { content: "#"; color: var(--faint); }
+  .xp.small { padding: 24px 28px 20px; }
+  .xp.small h3 { font-size: 20px; }
+  /* one card open, the rest folded to 92px strips. Every card keeps its full open width the whole time (so text
+     never re-wraps and the row height never jumps); a strip just clips it. Opening is the strip's share of the
+     row growing from 0 to 1 while the old one shrinks, then the text fades in. --n = how many cards. */
+  .xacc { --n: 3; --tab: 92px; --gap: 14px; display: flex; gap: var(--gap); align-items: stretch; container-type: inline-size; }
+  .xa { position: relative; display: flex; flex: 0 1 var(--tab); min-width: 0; overflow: hidden; border-radius: 4px; transition: flex-grow .55s cubic-bezier(.3, .9, .3, 1); }
+  .xa[data-open] { flex-grow: 1; }
+  .xa .xp { flex: none; width: calc(100cqw - (var(--n) - 1) * (var(--tab) + var(--gap))); opacity: 0; visibility: hidden; transition: opacity .14s, visibility 0s .14s; }
+  .xa[data-open] .xp { opacity: 1; visibility: visible; transition: opacity .32s .1s, visibility 0s; }
+  .xa-tab { --pad: 18px; position: absolute; inset: 0 auto 0 0; display: flex; flex-direction: column; align-items: center; gap: 14px; width: var(--tab); padding: var(--pad) 0; border: 1px solid var(--line); border-radius: 4px; background: #0b0e13; color: var(--ink); cursor: pointer; transition: border-color .25s, background-color .25s, opacity .25s .08s, visibility 0s; }
+  .xa[data-open] .xa-tab { opacity: 0; visibility: hidden; transition: opacity .12s, visibility 0s .12s; }
+  @media (prefers-reduced-motion: reduce) { .xa, .xa .xp, .xa-tab { transition: none !important; } }
+  .xa-tab:hover, .xa-tab:focus-visible { border-color: var(--c); background: color-mix(in srgb, var(--c) 8%, #0b0e13); }
+  .xa-v { writing-mode: vertical-rl; font: 600 16px/1.2 var(--sans); letter-spacing: .08em; }
+  .xa-k { font: 600 12px var(--mono); color: var(--c); }
+  .xp-top .logo-slot { grid-row: 1 / 3; }
+  .xp-top.has-logo { grid-template-columns: auto minmax(0, 1fr) auto; }
+  .xp-top.has-logo h3, .xp-top.has-logo .xp-org { grid-column: 2; }
+  .xp-top.has-logo time { grid-column: 3; }
+  @media (max-width: 760px) {
+    .xacc { flex-direction: column; }
+    .xa { display: block; flex: none; overflow: visible; }
+    .xa .xp { width: auto; }
+    .xa:not([data-open]) .xp, .xa[data-open] .xa-tab { display: none; }
+    .xa[data-open] .xp { animation: xp-in .4s cubic-bezier(.2, .9, .25, 1); }
+    .xa-tab { position: static; width: 100%; flex-direction: row; padding: 12px 16px; }
+    .xa-v { writing-mode: horizontal-tb; }
+    .xa-k { margin-left: auto; }
+    .xp-top.has-logo { grid-template-columns: auto minmax(0, 1fr); }
+    .xp-top.has-logo time { grid-column: 2; grid-row: auto; }
+  }
+  @keyframes xp-in { from { opacity: 0; translate: 0 -8px; } }
+  </style>
+  <section class="block zone" id="exp" data-ch="2" data-zone="02 · EXPERIENCE" aria-labelledby="exp-t" style="--c: var(--ch2);">
+    <div class="wrap">
+      <div class="head" data-reveal="fade"><code>~/experience</code><h2 id="exp-t">经历</h2></div>
+      <div class="xacc" data-reveal-children data-reveal-step="90">
+        <div class="xa" data-open>
+          <button class="xa-tab" type="button" aria-expanded="true"><span class="logo-slot">LOGO</span><span class="xa-v">[公司名]</span><span class="xa-k">实习</span></button>
+          <fieldset class="xp">
+            <legend>实习</legend>
+            <div class="xp-top has-logo"><span class="logo-slot">LOGO</span><h3>[岗位名称]</h3><p class="xp-org">[公司全称] · [部门]</p><time>[2026.06] — [2026.08]</time></div>
+            <ul>
+              <li>[做了什么：一句话，最好带结果]</li>
+              <li>[做了什么：一句话]</li>
+              <li>[做了什么：一句话]</li>
+            </ul>
+            <div class="xp-tags"><span>[技能]</span><span>[技能]</span><span>[技能]</span></div>
+          </fieldset>
+        </div>
+        <div class="xa">
+          <button class="xa-tab" type="button" aria-expanded="false"><span class="logo-slot">LOGO</span><span class="xa-v">[项目名称]</span><span class="xa-k">项目</span></button>
+          <fieldset class="xp">
+            <legend>项目</legend>
+            <div class="xp-top has-logo"><span class="logo-slot">LOGO</span><h3>[项目名称]</h3><p class="xp-org">[你的角色] · [团队规模]</p><time>[时间]</time></div>
+            <ul><li>[做了什么、结果如何]</li><li>[做了什么]</li></ul>
+            <div class="xp-tags"><span>[技能]</span><span>[技能]</span></div>
+          </fieldset>
+        </div>
+        <div class="xa">
+          <button class="xa-tab" type="button" aria-expanded="false"><span class="logo-slot">LOGO</span><span class="xa-v">[项目名称]</span><span class="xa-k">项目</span></button>
+          <fieldset class="xp">
+            <legend>项目</legend>
+            <div class="xp-top has-logo"><span class="logo-slot">LOGO</span><h3>[项目名称]</h3><p class="xp-org">[你的角色] · [团队规模]</p><time>[时间]</time></div>
+            <ul><li>[做了什么、结果如何]</li><li>[做了什么]</li></ul>
+            <div class="xp-tags"><span>[技能]</span><span>[技能]</span></div>
+          </fieldset>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <style>
+  .sk { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 48px; align-items: start; }
+  @media (max-width: 960px) { .sk { grid-template-columns: minmax(0, 1fr); } }
+  /* skills as a spec sheet: one panel per group, one row per kind, plain words instead of boxes.
+     ■ in the section colour and bright text = fluent; □ and muted text = have used it. */
+  .skp { margin: 0; padding: 4px 24px 6px; border: 1px solid var(--line); border-radius: 4px; background: #0b0e13; min-width: 0; }
+  .skp + .skp { margin-top: 26px; }
+  .skp legend { padding: 0 10px; font: 600 13px var(--mono); color: var(--c); }
+  .skp legend::before { content: "┤ "; color: var(--faint); } .skp legend::after { content: " ├"; color: var(--faint); }
+  .skl { margin: 0; }
+  .skr { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 6px 18px; align-items: baseline; padding: 16px 0; border-top: 1px dashed var(--line); }
+  .skr:first-child { border-top: 0; }
+  .skr dt { font: 500 13px/1.9 var(--mono); color: var(--faint); transition: color .2s; }
+  .skr:hover dt { color: var(--c); }
+  .skr dd { display: flex; flex-wrap: wrap; gap: 6px 22px; margin: 0; }
+  .s { display: inline-flex; align-items: center; gap: 8px; font-size: 15.5px; line-height: 1.9; color: var(--muted); white-space: nowrap; }
+  .s::before { content: "□"; font: 400 12px var(--mono); color: var(--faint); }
+  .s.pro { color: var(--ink); font-weight: 600; }
+  .s.pro::before { content: "■"; color: var(--c); }
+  .s img { width: 18px; height: 18px; object-fit: contain; }
+  .legend { display: flex; gap: 20px; margin-top: 18px; font: 500 13px var(--mono); color: var(--faint); }
+  .legend b { color: var(--c); font-weight: 700; }
+  @media (max-width: 560px) { .skp { padding: 2px 16px 4px; } .skr { grid-template-columns: minmax(0, 1fr); padding: 14px 0; } }
+  .ask-col { position: sticky; top: 88px; display: grid; gap: 14px; }
+  @media (max-width: 960px) { .ask-col { position: static; } }
+  .ask-col h3 { margin: 0; font-size: 22px; font-weight: 700; }
+  .ask-col p { margin: 0; color: var(--body); font-size: 15px; }
+  .ask-col h3 { font-weight: 900; }
+  /* the terminal (askterm.js): one screen, the prompt inside it, a block cursor */
+  .aterm { background: #07090d; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; font: 13.5px/1.8 var(--mono); box-shadow: 0 18px 50px rgba(0, 0, 0, .35); transition: border-color .25s; }
+  .aterm.focus { border-color: color-mix(in srgb, var(--c) 60%, var(--line)); }
+  .aterm-bar { position: relative; display: flex; align-items: center; gap: 7px; height: 36px; padding: 0 14px; border-bottom: 1px solid var(--line); background: #10141b; font-size: 12px; color: var(--faint); }
+  .aterm-bar i { width: 11px; height: 11px; border-radius: 50%; background: #2a3240; }
+  .aterm.focus .aterm-bar i:nth-child(1) { background: #e06c66; } .aterm.focus .aterm-bar i:nth-child(2) { background: #dcae4c; } .aterm.focus .aterm-bar i:nth-child(3) { background: #62b86a; }
+  .aterm-bar span { position: absolute; left: 0; right: 0; text-align: center; pointer-events: none; }
+  .aterm-bar em { margin-left: auto; font-style: normal; }
+  .aterm-scr { height: 340px; overflow-y: auto; padding: 12px 16px 14px; color: #c3cad6; overflow-wrap: anywhere; cursor: text; scrollbar-width: thin; scrollbar-color: #2a3240 transparent; }
+  .aterm-line.cmdl { margin-top: 10px; }
+  .aterm-line, .aterm-row .typed { white-space: pre-wrap; }
+  .aterm-line.hint { color: var(--faint); }
+  .ps { margin-right: 9px; color: var(--faint); }
+  .ps b { color: var(--c); font-weight: 600; } .ps i { font-style: normal; color: var(--ch4); }
+  .aterm-line .cmd, .aterm-row .typed { color: var(--ink); }
+  .aterm-row { position: relative; display: block; margin-top: 10px; min-height: 1.8em; cursor: text; }
+  .aterm-row.wait { height: 0; min-height: 0; margin: 0; opacity: 0; overflow: hidden; }
+  .aterm-row input { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; outline: 0; background: none; color: transparent; caret-color: transparent; font: 16px var(--mono); opacity: 0; }
+  .cur { display: inline-block; width: .62em; height: 1.15em; margin-left: 1px; vertical-align: -.22em; border: 1px solid var(--c); }
+  .cur.on, .aterm.focus .aterm-row .cur { background: var(--c); box-shadow: 0 0 10px color-mix(in srgb, var(--c) 60%, transparent); }
+  .aterm.focus .aterm-row .cur { animation: cr-blink 1.06s steps(1) infinite; }
+  .aterm-chips { display: flex; flex-wrap: wrap; align-items: center; gap: 0 2px; padding: 4px 12px 6px; border-top: 1px solid var(--line); background: #0b0e13; font-size: 12.5px; }
+  .aterm-chips span { margin: 0 8px 0 4px; color: var(--faint); }
+  .aterm-chips button { min-height: 38px; padding: 0 9px; border: 0; border-radius: 4px; background: none; color: var(--muted); font: 500 13px var(--mono); cursor: pointer; transition: color .2s, background-color .2s; }
+  .aterm-chips button:hover, .aterm-chips button:focus-visible { color: var(--c); background: color-mix(in srgb, var(--c) 10%, transparent); }
+  </style>
+  <section class="block zone" id="skills" data-ch="3" data-zone="03 · SKILLS" aria-labelledby="sk-t" style="--c: var(--ch3);">
+    <div class="wrap">
+      <div class="head" data-reveal="fade"><code>~/skills</code><h2 id="sk-t">技能</h2></div>
+      <div class="sk">
+        <div>
+          <!-- one <span class="s"> per skill; add class "pro" for the ones you are fluent in. An icon is optional: <span class="s pro"><img src="icons/unity.svg" alt="">Unity</span> -->
+          <fieldset class="skp" data-reveal><legend>开发</legend>
+            <dl class="skl" data-reveal-children="left" data-reveal-step="70">
+              <div class="skr"><dt>游戏引擎</dt><dd><span class="s pro">[引擎]</span><span class="s pro">[引擎]</span><span class="s">[引擎]</span></dd></div>
+              <div class="skr"><dt>编程语言</dt><dd><span class="s pro">[语言]</span><span class="s pro">[语言]</span><span class="s pro">[语言]</span><span class="s">[语言]</span><span class="s">[语言]</span></dd></div>
+              <div class="skr"><dt>全栈</dt><dd><span class="s pro">[框架]</span><span class="s pro">[框架]</span><span class="s">[框架]</span><span class="s">[框架]</span><span class="s">[框架]</span></dd></div>
+              <div class="skr"><dt>领域</dt><dd><span class="s pro">[领域]</span><span class="s pro">[领域]</span><span class="s">[领域]</span><span class="s">[领域]</span></dd></div>
+            </dl>
+          </fieldset>
+          <fieldset class="skp" data-reveal><legend>设计</legend>
+            <dl class="skl" data-reveal-children="left" data-reveal-step="70">
+              <div class="skr"><dt>游戏设计</dt><dd><span class="s pro">[方向]</span><span class="s pro">[方向]</span><span class="s">[方向]</span></dd></div>
+              <div class="skr"><dt>美术与工具</dt><dd><span class="s pro">[工具]</span><span class="s">[工具]</span><span class="s">[工具]</span></dd></div>
+            </dl>
+          </fieldset>
+          <div class="legend"><span><b>■</b> 熟练</span><span>□ 有经验</span></div>
+        </div>
+        <div class="ask-col" data-reveal="right">
+          <h3>问我</h3>
+          <p>直接在下面的终端里打字：输入命令，或者用中文提问。</p>
+          <div class="aterm" data-askterm></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <style>
+  .dirs { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+  .dirs a { display: grid; grid-template-columns: 56px auto minmax(24px, 1fr) auto 24px; align-items: baseline; gap: 16px; padding: 22px 6px; border-bottom: 1px solid var(--line); color: var(--ink); text-decoration: none; transition: background-color .25s var(--ease), padding .35s var(--ease); }
+  .dirs a:hover, .dirs a:focus-visible { background: color-mix(in srgb, var(--c) 9%, transparent); padding-left: 18px; }
+  .dirs b { font: 800 24px/1 var(--wide); color: var(--c); }
+  .dirs strong { font-size: 21px; font-weight: 600; }
+  /* the dotted leader fills with the direction's colour from the left, like a bar loading */
+  .dirs i { align-self: center; height: 2px; border-bottom: 2px dotted var(--line); background: linear-gradient(var(--c), var(--c)) 0 100% / 0 2px no-repeat; transition: background-size .55s var(--ease); }
+  .dirs a:hover i, .dirs a:focus-visible i { background-size: 100% 2px; }
+  .dirs em { font: 500 13px var(--mono); font-style: normal; color: var(--faint); white-space: nowrap; }
+  .dirs span { font: 600 16px var(--mono); color: var(--c); transition: transform .25s var(--ease); }
+  .dirs a:hover span, .dirs a:focus-visible span { transform: translateX(6px); }
+  .dirs em { transition: color .25s; } .dirs a:hover em { color: var(--c); }
+  @media (max-width: 560px) { .dirs a { grid-template-columns: 40px minmax(0, 1fr) auto; } .dirs i, .dirs span { display: none; } }
+  .d1 { --c: var(--ch1); } .d2 { --c: var(--ch2); } .d3 { --c: var(--ch3); } .d4 { --c: var(--ch4); }
+  </style>
+  <section class="block zone" id="work" data-ch="4" data-zone="04 · PORTFOLIO" aria-labelledby="work-t" style="--c: var(--ch4);">
+    <div class="wrap">
+      <div class="head" data-reveal="fade"><code>~/portfolio</code><h2 id="work-t">作品集</h2><p>一条主线，四个方向。每个方向下面是具体的项目。</p></div>
+      <ul class="dirs" data-reveal-children="left" data-reveal-step="80">
+        <li><a class="d1" href="portfolio.html#dir-1"><b>01</b><strong>游戏设计</strong><i></i><em>4 个项目</em><span>→</span></a></li>
+        <li><a class="d2" href="portfolio.html#dir-2"><b>02</b><strong>让 AI 做游戏</strong><i></i><em>5 个项目</em><span>→</span></a></li>
+        <li><a class="d3" href="portfolio.html#dir-3"><b>03</b><strong>团队协作</strong><i></i><em>4 个项目</em><span>→</span></a></li>
+        <li><a class="d4" href="portfolio.html#dir-4"><b>04</b><strong>AI 原生的日常</strong><i></i><em>3 个项目</em><span>→</span></a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="foot" aria-label="关于与导航">
+    <div class="foot-in" data-reveal-children>
+      <div><h3>关于我</h3><p>[一句话介绍你自己，和你想做的事]</p><a class="foot-more" href="#me">了解更多 →</a></div>
+      <ul><li><a href="#me">关于</a></li><li><a href="#exp">经历</a></li><li><a href="#skills">技能</a></li><li><a href="portfolio.html">作品集</a></li></ul>
+      <div class="soc" data-soc></div>
+    </div>
+  </section>
+
+  <footer class="tide" id="contact" data-component="footer-stars" aria-label="页脚与联系方式">
+    <div class="stage"></div>
+    <div class="tide-name">YOUR NAME</div>
+    <button class="tide-cta" type="button" data-copy="[邮箱]">复制邮箱 →</button>
+    <div class="tide-meta"><span>© 2026 YOUR NAME</span><span>[邮箱]</span><a href="#">GitHub</a><a href="#top">回到顶部 ↑</a></div>
+  </footer>
+</main>
+
+<script src="components/core.js"></script>
+<script src="components/scene-stars.js"></script>
+<script src="components/hero-parts.js"></script>
+<script src="components/sections.js"></script>
+<script src="components/icons.js"></script>
+<script src="components/site.js"></script>
+<script src="components/motion.js"></script>
+<script src="components/fx.js"></script>
+<script src="components/projects.js"></script>
+<script src="components/ux.js"></script>
+<script src="components/zones-lab.js"></script>
+<script src="components/game.js"></script>
+<script src="components/askterm.js"></script>
+<script src="components/skills-lab.js"></script>
+<script>
+{
+  HC.ME.links = [["关于", "#me"], ["经历", "#exp"], ["技能", "#skills"], ["作品集", "portfolio.html"]];
+  HC.define("footer-stars", (host) => HC.get("scene-stars")(host));
+  HC.define("opening-stars", (host) => HC.get("scene-stars")(host));
+  HC.mountAll();
+  const opening = document.querySelector(".opening");
+  HC.fillSocials();
+  // greet by the visitor's own clock
+  { const h = new Date().getHours(), hi = h < 5 ? "夜深了" : h < 11 ? "早上好" : h < 13 ? "中午好" : h < 18 ? "下午好" : h < 23 ? "晚上好" : "夜深了";
+    const m = document.querySelector(".game-msg"); m.innerHTML = m.innerHTML.replace("你好", hi); }
+  const game = HC.spaceGame(opening);
+  document.querySelectorAll(".xa-tab").forEach((tab) => tab.addEventListener("click", () => {
+    document.querySelectorAll(".xa").forEach((xa) => { const on = xa === tab.parentElement; xa.toggleAttribute("data-open", on); xa.querySelector(".xa-tab").setAttribute("aria-expanded", String(on)); });
+  }));
+  HC.pushText(document.querySelector("#me"), [document.querySelector(".me-name")]);
+  HC.pushText(document.querySelector(".tide"), [document.querySelector(".tide-name")]);
+  HC.pushHeads(".head");
+  document.querySelectorAll("[data-odo]").forEach(HC.odometer);
+  document.querySelectorAll(".tide-cta").forEach(HC.copyButton);
+  HC.chapterTint([...document.querySelectorAll("[data-ch]")]);
+
+  // the terminal's answers are placeholders too; the commands and the way it answers are the design
+  const P = {
+    help: ["能问的：", "  about     我是谁", "  exp       经历", "  skills    会什么（技能树）", "  projects  做过什么", "  contact   怎么找到我", "  play      开飞船打小行星", "  clear     清屏", "也可以直接打字提问。"],
+    about: ["[一两句自我介绍]"],
+    whoami: ["你是访客。我是 [你的名字]。输入 about 了解我。"],
+    exp: ["[实习：公司 · 岗位 · 时间]", "[项目经历一句话]"],
+    skills: ["[最熟练的几项]", "完整的列表就在左边。"],
+    projects: ["游戏设计：汪汪冰壶、Operation Kestrel、山鬼", "让 AI 做游戏：Kestrel 15 轮自主迭代、游戏生成 benchmark", "团队协作：协作中台、AI Colleague、会议纪要", "AI 原生的日常：个人中台", "完整的在作品集页：portfolio.html"],
+    contact: ["邮箱：[邮箱]", "GitHub：[链接]"],
+    "sudo hire me": ["权限不足。不过可以先看看 projects，然后发邮件给我。"],
+  };
+  const guess = (q) => {
+    if (/实习|经历|公司/.test(q)) return P.exp;
+    if (/技能|会什么|语言|引擎/.test(q)) return P.skills;
+    if (/项目|作品|游戏/.test(q)) return P.projects;
+    if (/你是谁|介绍|名字/.test(q)) return P.about;
+    if (/联系|邮箱|微信|简历/.test(q)) return P.contact;
+    return null;
+  };
+  let lab;   // `skills` and `tree` print the skills as a tree (the lines come from skills-lab.js)
+  P.skills = P.tree = P["tree skills/"] = P["tree skills"] = P["ls skills"] = () => lab.treeLines();
+  const term = HC.askTerm(document.querySelector("[data-askterm]"), {
+    name: "stars", commands: P, guess, chips: ["help", "about", "exp", "skills", "projects", "contact", "play"],
+    hello: ["你好，这里是 [你的名字] 的主页。", "输入 help 看看能问什么。"],
+    onPlay: () => { opening.scrollIntoView({ behavior: HC.reduce ? "auto" : "smooth" }); setTimeout(game.start, 600); },
+  });
+  // temporary: several skills designs to compare; remove with skills-lab.js/.css once one is chosen
+  lab = HC.skillsLab(document.querySelector(".sk > div"), { term });
+  HC.typeOnce(document.querySelector(".game-msg"));
+  HC.navSpy([["#me", "#me"], ["#exp", "#exp"], ["#skills", "#skills"], ["#work", "portfolio.html"]]);
+  HC.motion.start();
+}
+</script>
+</body>
+</html>
